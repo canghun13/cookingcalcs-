@@ -202,6 +202,9 @@ const BLOGS = [
   { name: "How to Turn Cookie Dough Into Bars", url: "/blog/cookie-dough-into-bars.html", desc: "Pick the pan from the dough volume, bake at 350°F for about 2½ times the cookie time, and cut clean bars.", date: "2026-11-10" },
   { name: "Old UK Egg Sizes 1–7", url: "/blog/old-uk-egg-sizes.html", desc: "What a size 3 (or size 1, 2, 4) egg from an old British recipe weighs, and which UK or US egg to buy today.", date: "2026-11-16" },
   { name: "Egg Sizes by Country", url: "/blog/egg-sizes-by-country.html", desc: "What a large egg weighs in the US, UK, Canada, Australia and Japan, and which eggs to buy for a foreign recipe.", date: "2026-11-23" },
+  { name: "How Long to Cook Prime Rib", url: "/blog/how-long-to-cook-prime-rib.html", desc: "Prime rib minutes per pound at 225°F, 325°F and 350°F, pull temperatures by doneness, how much per person and a holiday timing calculator.", date: "2026-11-30" },
+  { name: "How Long to Cook Pork Loin Roast", url: "/blog/how-long-to-cook-pork-loin.html", desc: "About 20 minutes per pound at 350°F to 145°F. Times for 2–5 lb loins, loin vs tenderloin vs crown roast, portions and a calculator.", date: "2026-11-30" },
+  { name: "How Long to Cook a Whole Chicken", url: "/blog/how-long-to-cook-a-whole-chicken.html", desc: "USDA roasting times by weight at 350°F, 425°F hot-oven roasting, Cornish hen and capon times, where to check 165°F, and a calculator.", date: "2026-11-30" },
 ];
 
 // ── 가이드 목록 (Tools/Blog와 별개 — 여러 툴/블로그를 묶는 종합 허브 페이지) ──

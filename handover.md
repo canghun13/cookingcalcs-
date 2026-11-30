@@ -1,4 +1,4 @@
-# CookingCalcs 현황 및 인수인계 (2026-11-25 기준)
+# CookingCalcs 현황 및 인수인계 (2026-11-30 기준)
 
 이 문서는 2026-07-24 버전 인수인계 문서를 기반으로, 이후 진행된 모든 작업 내역을 반영해 갱신한 버전입니다. 새 세션에서는 이 문서만 보고 바로 작업 이어가면 됩니다.
 
@@ -246,6 +246,29 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
   잡히면 **"툴은 있는데 질문형 페이지가 없는 쿼리"를 찾아 채우는 패턴**이 검증된다.
   현재 후보: `tablespoon-to-teaspoon-guide` 182노출 클릭0 7.02위,
   `how-many-grams-in-a-cup-of-oats` 207노출 클릭0 5.18위.
+
+### 2026-11-30 (55차): 주간 — 신규 3(프라임립·포크 로인·통닭) + 칠면조 가슴살 계산기 + 통닭 시간 오류 정정
+
+> 데이터: GSC Performance(~11-28)/Coverage(차트 **11-27까지**), Bing 11-30(누적), GA4 28일(11-02~11-29).
+> Coverage: 발견됨-미색인 62→**55**. 지난주 목록에서 빠진 블로그 9개(cookie-dough-into-bars, egg-whites-and-yolks, high-altitude-baking, white-fish, a-turkey, ham, pork-shoulder, reheat-leftovers, roast-vegetables) = 색인 전환 추정.
+>   11-18 이전한 툴 12개는 옛 /tools/ 주소가 목록에서 빠지고 새 /blog/ 주소가 발견됨-미색인으로 들어옴(정상 — 새 URL). egg-sizes-by-country·old-uk-egg-sizes도 신규 진입. `_1`(크롤링됨-미색인) 1(baking 가이드, googlebot noindex) 변동 없음.
+> 구글 3개월 노출 2,725·클릭 4 그대로. 최근 14일 노출 323(직전 14일 250), 11-25 이후 하루 30~68로 상승.
+> Bing 121,989/1,228(+16,917/+203). **turkey-breast +105클릭(추수감사)**, substitute-egg-sizes +37, can-size +28, oven-sharing +13, catering-pan +8. 새 키워드 상위가 전부 칠면조 가슴살 무게별 롱테일("6 pound turkey breast" 73노출 7.4위 0클릭, "turkey breast cooking time per pound" 38노출).
+> GA4: 11-25~26 활성 255/175(추수감사 피크). SG 414 + CN 296 ≈ 36%. 수익 0.
+- **보강** `blog/how-long-to-cook-turkey-breast.html`: "Turkey Breast Cooking Time by the Pound" 표(2~12 lb 파운드별 단일 추정, 기존 2파운드 구간 표 중간값 보간 — 모든 값이 기존 구간 안) + **칠면조 가슴살 계산기**(무게 lb/kg·뼈 유무·저녁 시간 → 시간/확인 시작/오븐 넣을 시각).
+  FAQ 2개 추가(6 lb, 파운드당 분). 도입부 "6 lb 약 2시간" → 1시간 50분(표와 일치). 읽기시간 13→16.
+- **정정** `blog/turkey-breast-vs-whole-chicken.html`: 통닭 375°F 시간(4–5 lb 60–75분)이 USDA(350°F 3–4 lb 75–90분)·Food Network(425°F 3½–4 lb 70–80분)보다 비현실적으로 빨랐음 → USDA 기준으로 표 교체,
+  결론 "통닭이 더 빠르다" → **"같은 무게면 거의 같다(파운드당 ~20분)"**로 수정(본문·FAQ·JSON-LD). 가격 "under $2/lb" → "around $2/lb".
+  `blog/how-long-to-cook-pork-tenderloin.html` 비교표 로인 "400°F 50–70분(무게 무관)" → USDA 350°F 파운드당 20분 + 새 로인 페이지 링크.
+  `tools/cooking-time-calculator.html` 립 로스트 18/22/26 min/lb → 22/27/33(새 프라임립 페이지·Food Network 325°F 표와 일치), 꺼낼 온도 표기 통일.
+- **신규 3** (전부 크리스마스 로스트 시즌 + Bing 강세 "how long to cook" 클러스터, 무게별 롱테일 진입):
+  `blog/how-long-to-cook-prime-rib.html` — 225/325/350°F × 미디엄레어/미디엄/미디엄웰 파운드당 분(Food Network), 무게별 총시간표, 꺼낼 온도(5–10°F 여유), 뼈 유무(USDA 23–25 vs 28–33 min/lb), 1인분(뼈 1 lb/무뼈 ½ lb), 리버스 시어, 홀리데이 타임라인, 계산기(무게·뼈·오븐·익힘·저녁 시간 → 시간/꺼낼 온도/넣을 시각/인원), 도해.
+  `blog/how-long-to-cook-pork-loin.html` — USDA 350°F 파운드당 20분(2–5 lb), 145°F+3분, 로인 vs 텐더로인 vs 크라운 로스트(12 min/lb), 1인분 ⅓ lb(조리 감량 25% 근거), 계산기.
+  `blog/how-long-to-cook-a-whole-chicken.html` — USDA 350°F(3–4 lb 1¼–1½ h, 5–7 lb 2–2¼ h, 캐펀·코니시 헨), 425°F(Food Network), 165°F 3곳, 속 채움·냉동(+50%)·스패치콕, 인원표, 계산기, 도해.
+  SERP: spice.alibaba·missvickie·kitchprep 같은 중소/AI 양산 사이트가 상위 → Bing에서 충분히 경쟁 가능. 정면 키워드보다 "6 lb … at 325", "per pound", "pull temp" 롱테일로 진입.
+  연결: nav·sitemap(**157**)·llms, 고기 가이드 목록, cooking-time-calculator·steak·brisket·a-turkey·pork-shoulder·chicken-breast·chicken-thighs·turkey-breast 관련 목록, vs 페이지 본문.
+- 카운트: tools 37(12개는 /blog/ 주소) / **blogs 96** / guides 16 / sitemap **157** (+스텁 21).
+- 시즌 메모: 12월은 ham/gammon·prime rib·turkey 수요 — 다음 주 Bing에서 prime-rib 노출 들어오는지 확인.
 
 ### 2026-11-25 (54차): 53차 연장 — 도해 10·계산기 4 추가 + 수치 정합 정정
 

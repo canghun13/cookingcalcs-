@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cookingcalcs.com/</loc><lastmod>2026-11-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://cookingcalcs.com/tools/</loc><lastmod>2026-08-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/</loc><lastmod>2026-08-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://cookingcalcs.com/guides/</loc><lastmod>2026-08-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://cookingcalcs.com/guides/complete-meal-prep-budget-guide.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cookingcalcs.com/guides/complete-meat-cooking-temperature-guide.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cookingcalcs.com/guides/complete-meat-cooking-temperature-guide.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/guides/complete-baking-conversion-guide.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/guides/complete-recipe-scaling-guide.html</loc>
     <lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -24,7 +24,7 @@
   <url><loc>https://cookingcalcs.com/tools/egg-converter.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/tools/egg-weight-converter.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/tools/recipe-multiplier.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cookingcalcs.com/tools/cooking-time-calculator.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cookingcalcs.com/tools/cooking-time-calculator.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/tools/meat-temperature-guide.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/tools/meal-cost-calculator.html</loc><lastmod>2026-10-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cookingcalcs.com/tools/cost-per-serving.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -119,7 +119,7 @@
   <url><loc>https://cookingcalcs.com/blog/baking-measurement-mistakes.html</loc><lastmod>2026-07-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-to-cut-grocery-bill.html</loc><lastmod>2026-07-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/average-cost-of-a-home-cooked-meal.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-chicken-breast.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-chicken-breast.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/cooking-measurement-guide.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-to-meal-prep-on-a-budget.html</loc><lastmod>2026-07-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-many-cups-in-a-pound-of-flour.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -134,14 +134,14 @@
   <url><loc>https://cookingcalcs.com/blog/tablespoon-to-teaspoon-guide.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-many-grams-in-a-cup-of-sugar.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-bacon.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-steak.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-steak.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-many-eggs-in-a-cup.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-to-reduce-a-recipe-by-half.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-pork-chops.html</loc><lastmod>2026-07-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-many-grams-in-a-cup-of-oats.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-many-cups-in-a-pound-of-sugar.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-lamb-chops.html</loc><lastmod>2026-07-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-turkey-breast.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-turkey-breast.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-many-cups-in-a-quart-pint-gallon.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-to-convert-a-recipe-to-metric.html</loc><lastmod>2026-07-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/is-your-oven-running-hot-or-cold.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -156,7 +156,7 @@
   <url><loc>https://cookingcalcs.com/blog/bacon-vs-sausage.html</loc>
     <lastmod>2026-08-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/turkey-breast-vs-chicken-breast.html</loc><lastmod>2026-07-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/turkey-breast-vs-whole-chicken.html</loc><lastmod>2026-07-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/turkey-breast-vs-whole-chicken.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/direct-vs-indirect-heat-grilling.html</loc>
     <lastmod>2026-08-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/charcoal-vs-gas-grill-temperature.html</loc>
@@ -167,22 +167,22 @@
     <lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/vintage-ingredient-names.html</loc>
     <lastmod>2026-08-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-brisket.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-brisket.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/measurement-conversion-word-problems.html</loc>
     <lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-ribs.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-chicken-wings.html</loc><lastmod>2026-07-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-chicken-drumsticks.html</loc><lastmod>2026-07-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-meatballs.html</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-pork-tenderloin.html</loc><lastmod>2026-07-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-pork-tenderloin.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-bake-white-fish.html</loc><lastmod>2026-07-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-pork-shoulder.html</loc><lastmod>2026-07-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-pork-shoulder.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-ham.html</loc><lastmod>2026-08-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-tempeh-seitan.html</loc>
     <lastmod>2026-08-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-chicken-thighs.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-chicken-thighs.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/how-to-calculate-cooking-time.html</loc><lastmod>2026-07-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-a-turkey.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-a-turkey.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/restaurant-math-word-problems.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/yield-percentage-word-problems.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/kitchen-ratio-word-problems.html</loc><lastmod>2026-11-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -190,6 +190,9 @@
   <url><loc>https://cookingcalcs.com/blog/egg-whites-and-yolks-by-size.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/old-uk-egg-sizes.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/egg-sizes-by-country.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-prime-rib.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-pork-loin.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cookingcalcs.com/blog/how-long-to-cook-a-whole-chicken.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/menu-pricing-word-problems.html</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/quick-bread-to-muffins.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cookingcalcs.com/blog/cookie-dough-into-bars.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

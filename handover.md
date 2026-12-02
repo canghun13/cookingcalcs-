@@ -1,4 +1,4 @@
-# CookingCalcs 현황 및 인수인계 (2026-11-30 기준)
+# CookingCalcs 현황 및 인수인계 (2026-12-02 기준)
 
 이 문서는 2026-07-24 버전 인수인계 문서를 기반으로, 이후 진행된 모든 작업 내역을 반영해 갱신한 버전입니다. 새 세션에서는 이 문서만 보고 바로 작업 이어가면 됩니다.
 
@@ -246,6 +246,23 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
   잡히면 **"툴은 있는데 질문형 페이지가 없는 쿼리"를 찾아 채우는 패턴**이 검증된다.
   현재 후보: `tablespoon-to-teaspoon-guide` 182노출 클릭0 7.02위,
   `how-many-grams-in-a-cup-of-oats` 207노출 클릭0 5.18위.
+
+### 2026-12-02 (56차): 사이트 전체 수치 정합 점검 2차 — 17개 파일 정정
+
+> 사용자 지시("가치 없냐" → "지금 해 바로"). 원칙: 페이지 간·페이지 내(표↔본문↔FAQ) 수치 불일치와 근거 없는 주장 제거. 새 주장 추가 금지.
+- **cups-to-grams-guide**: 빵가루 127→130 g, 통밀 130→120 g, 아몬드가루 96→112 g(툴·파운드 페이지와 통일).
+- **tools/cups-to-grams**: 우유 240→244, 생크림 240→238, 물 240→237, 초코칩 170→168, 크림 오브 타르타르 260→144(USDA 1 tsp=3 g), 현미 185→190(쌀 페이지와 통일). FAQ "물 1컵 240 g" → 237 ml·237–244 g.
+- **cooking-measurement-guide**: "물 1컵 240 ml=240 g" → 약 237 ml(240 반올림)·237 g. **liquid-converter** 표 ml 열 60/80/120/180/480/960 → 59/79/118/177/473/946.
+- **how-long-to-cook-salmon**: 규칙 "½인치당 4–6분"이 표(1인치 12–15분)와 모순 → "1인치당 12–15분". 350°F FAQ "400°F보다 4–5분 더" → 8–10분.
+- **how-long-to-cook-a-turkey**: "파운드당 13–15분" → 14–16분(표 12–14 lb 3–3¾h와 일치).
+- **how-long-to-bake-white-fish**: "400°F에서 1인치당 10분(½인치 5–7분)"이 표(대구 1인치 12–15분)와 모순 → 캐나다 수산부 규칙(원래 450°F 기준)이라 400°F에선 확인 시작 시점으로 설명.
+- **bacon / bacon-vs-sausage / protein-comparison 가이드**: "USDA 베이컨 145°F+3분" 은 사실 아님 → FSIS 원문대로 "온도 기준 없음, 바삭할 때까지(얇아 측정 불가)".
+- **pork-tenderloin**: "140–142°F에 꺼내 잔열로" → 145°F에 꺼내기(USDA·로인 페이지와 통일). **chicken-breast** 냉동 "30–33분(20–22 대신)" → 27–33(18–22 대신).
+- **chicken-thighs** FAQ "드럼스틱이 몇 분 빠름" → 드럼스틱 페이지대로 뼈 있는 허벅지와 같은 35–45분. **lamb-chops** FAQ 웰던 160 → 160–165°F(표와 일치).
+- **turkey-breast-vs-chicken-breast** "165°F exactly" → "at least 165°F".
+- **air-fryer-cooking-times** 제목 "Measured Not Guessed"(직접 측정 암시 = 경험 날조 소지) → "Temperature and Time Chart", 본문 "measured setting" 표현 교체.
+- 점검했으나 이상 없음: 오븐 °F↔°C·가스마크 전수, 계량 단위(컵/큰술/작은술/쿼트/갤런/oz/lb), 버터, 귀리, 설탕, 스테이크·폭찹·립·브리스킷·포크숄더·햄·윙·드럼스틱·템페.
+- 컨테이너 교체로 scratchpad 도구 소실 → validate.py 재작성(태그·JSON-LD·title/desc 길이·내부 링크·스텁 링크·읽기시간). 전체 점검 시 기존 title 60자 초과 2개(catering-pan 62, meat-temperature-guide 64)는 Bing 상위라 미변경.
 
 ### 2026-11-30 (55차): 주간 — 신규 3(프라임립·포크 로인·통닭) + 칠면조 가슴살 계산기 + 통닭 시간 오류 정정
 

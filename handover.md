@@ -262,7 +262,7 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
 - privacy-policy: google.com/settings/ads → https://myadcenter.google.com/ (My Ad Center).
 - 푸터 "All 37 Tools": /tools/ 카드가 실제 37개(TOOLS 배열 그대로)라 일치 — 변경 없음. QA의 47은 다른 기준으로 센 숫자.
 - **페이지별 og:image**: assets/og/p/<경로>.png 156장(1200×630, 장당 ~25KB, 제목+카테고리+아이콘). build-static.js가 파일 있으면 그걸, 없으면 공용 이미지 사용.
-  생성 스크립트는 /home/claude/work/og_gen.py(세션 로컬). 새 페이지 추가 시 og 이미지도 같이 만들 것(없어도 공용 이미지로 폴백).
+  생성 스크립트는 저장소 루트 og-gen.py(배포 제외, `python3 og-gen.py [파일...]`). 새 페이지 추가 시 og 이미지도 같이 만들 것(없어도 공용 이미지로 폴백).
 
 ### 2026-12-04 (57차): 애드센스 재거절("가치 없는 콘텐츠") 후 — 약한 페이지 13곳에 페이지 전용 도구 추가
 

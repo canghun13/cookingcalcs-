@@ -298,7 +298,8 @@ function removeRow(id) {
   calculate();
 }
 
-function calculate() {
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||el.closest('.tool-box')||document;box.querySelectorAll('.cv-res strong,.result-num').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function calculate() {if(ccNegGuard('people'))return;
   const rows = document.querySelectorAll('#mealList .meal-row');
   let weeklyTotal = 0;
   let hasData = false;

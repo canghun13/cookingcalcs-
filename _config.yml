@@ -7,6 +7,7 @@ exclude:
   - build-static.js
   - notify-indexnow.js
   - og-gen.py
+  - qa-edge.py
   - _config.yml
 # 기본 플러그인이 README 등을 페이지로 바꾸지 않도록 명시적으로 끈다.
 plugins: []

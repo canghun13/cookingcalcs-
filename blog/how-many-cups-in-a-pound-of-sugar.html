@@ -250,7 +250,8 @@
 </main>
 <script>
 function lcFr(x){var w=Math.floor(x+1e-9),f=Math.round((x-w)*8)/8;if(f==1){w++;f=0;}var m={0:'',0.125:'⅛',0.25:'¼',0.375:'⅜',0.5:'½',0.625:'⅝',0.75:'¾',0.875:'⅞'}[f];return (w||!m?w:'')+m;}
-function lcCalc(){var a=parseFloat(document.getElementById('lcA').value)||0,u=document.getElementById('lcU').value,g=Math.round(+document.getElementById('lcT').value);
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||el.closest('.tool-box')||document;box.querySelectorAll('.cv-res strong,.result-num').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function lcCalc(){if(ccNegGuard('lcA'))return;var a=parseFloat(document.getElementById('lcA').value)||0,u=document.getElementById('lcU').value,g=Math.round(+document.getElementById('lcT').value);
 var grams={lb:453.592,oz:28.3495,kg:1000,g:1,cup:g}[u]*a,cups=grams/g;
 document.getElementById('lcCups').textContent=lcFr(cups)+(Math.abs(cups-1)<0.06?' cup':' cups');document.getElementById('lcG').textContent=Math.round(grams).toLocaleString('en-US')+' g';
 document.getElementById('lcLb').textContent=(Math.round(grams/453.592*100)/100)+' lb';var oz=grams/28.3495;document.getElementById('lcOz').textContent=(oz>=16?Math.floor(oz/16)+' lb '+Math.round(oz%16)+' oz':Math.round(oz*10)/10+' oz');

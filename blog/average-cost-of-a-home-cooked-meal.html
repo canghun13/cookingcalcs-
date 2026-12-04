@@ -283,7 +283,8 @@
 <script>
 var ACW=[[63.40,72.90],[77.50,91.60],[98.80,111.80]],ACM=[[274.80,316.00],[335.60,397.00],[427.90,484.60]];
 function acD(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function acCalc(){var w=Math.max(0,Math.floor(+document.getElementById('acW').value||0)),m=Math.max(0,Math.floor(+document.getElementById('acM').value||0)),p=+document.getElementById('acP').value,r=+document.getElementById('acR').value||0,n=w+m;
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||el.closest('.tool-box')||document;box.querySelectorAll('.cv-res strong,.result-num').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function acCalc(){if(ccNegGuard('acR'))return;var w=Math.max(0,Math.floor(+document.getElementById('acW').value||0)),m=Math.max(0,Math.floor(+document.getElementById('acM').value||0)),p=+document.getElementById('acP').value,r=+document.getElementById('acR').value||0,n=w+m;
 var wk=w*ACW[p][0]+m*ACW[p][1],mo=w*ACM[p][0]+m*ACM[p][1];
 document.getElementById('acWk').textContent=acD(wk);document.getElementById('acMo').textContent=acD(mo);document.getElementById('acPm').textContent=n?acD(wk/(21*n)):'–';
 document.getElementById('acOut').textContent=acD(21*n*r);

@@ -247,6 +247,14 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
   현재 후보: `tablespoon-to-teaspoon-guide` 182노출 클릭0 7.02위,
   `how-many-grams-in-a-cup-of-oats` 207노출 클릭0 5.18위.
 
+### 2026-12-04 (59차): 계산기 경계값 전수 점검 — 같은 유형 버그 13건 추가 수정
+
+> 사용자 지적: QA 버그는 내가 0·음수·빈칸 입력과 계산기↔표 대조를 안 해서 생긴 것. **앞으로 계산기를 만들거나 고치면 반드시 `python3 qa-edge.py` 실행**(로컬 서버 8765 필요):
+> 숫자 입력이 있는 51페이지 전부에 빈칸/0/-5를 넣어 NaN·Infinity·undefined·음수 결과·JS 오류를 잡는다(배포 제외 파일).
+- 결과: 13페이지에서 음수 입력 시 음수 결과(-2,268 g, $-210 등) — 전부 내가 만든 인라인 계산기. `ccNegGuard(id)`로 음수면 결과 '–' + "Enter a number of 0 or more."
+  (average-cost, egg-sizes-by-country, shrimp, cups-in-a-pound-of-flour/sugar, quart-pint-gallon, eggs-in-a-cup, grams-in-a-cup-of-oats/rice/sugar, substitute-egg-sizes, old-uk-egg-sizes, weekly-meal-prep-cost). 재점검 0건.
+- 표↔계산기 대조: pressure-cooker(8시간 저온→24분, 표와 일치), slow-cooker(표가 같은 앵커 데이터에서 생성) 이상 없음.
+
 ### 2026-12-04 (58차): 외부 QA 결과 반영 — 내부 파일 비공개, 계산기 버그 9건, UX/SEO
 
 - **내부 파일 배포 제외**: `.nojekyll` 삭제 + `_config.yml`의 `exclude:`로 handover.md·README.md·build-static.js·notify-indexnow.js를 Pages 배포에서 뺌(저장소엔 남음).

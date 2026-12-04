@@ -291,7 +291,8 @@
 <script>
 var QT={us:{pint:473.176,quart:946.353,gallon:3785.41,floz:29.5735},uk:{pint:568.261,quart:1136.52,gallon:4546.09,floz:28.4131}};
 function qtF(x){var r=Math.round(x*100)/100;return r.toLocaleString('en-US');}
-function qtCalc(){var a=parseFloat(document.getElementById('qtA').value)||0,u=document.getElementById('qtU').value,sy=document.getElementById('qtS').value,K=QT[sy],cup=236.588;
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||el.closest('.tool-box')||document;box.querySelectorAll('.cv-res strong,.result-num').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function qtCalc(){if(ccNegGuard('qtA'))return;var a=parseFloat(document.getElementById('qtA').value)||0,u=document.getElementById('qtU').value,sy=document.getElementById('qtS').value,K=QT[sy],cup=236.588;
 var ml={cup:cup,pint:K.pint,quart:K.quart,half:K.gallon/2,gallon:K.gallon,floz:K.floz,ml:1,l:1000}[u]*a;
 document.getElementById('qtCups').textContent=qtF(ml/cup);document.getElementById('qtQt').textContent=qtF(ml/K.quart);document.getElementById('qtGal').textContent=qtF(ml/K.gallon);
 document.getElementById('qtMl').textContent=ml>=1000?qtF(ml/1000)+' L':Math.round(ml)+' ml';

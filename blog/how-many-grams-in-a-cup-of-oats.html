@@ -181,7 +181,8 @@
         <p class="cv-note">Grams per cup from the table above (spooned and leveled). Swap oat types by weight, not by cup.</p>
       </div>
 <script>
-function ocCalc(){var gpc=parseFloat(document.getElementById('ocType').value),a=parseFloat(document.getElementById('ocAmt').value)||0,u=document.getElementById('ocUnit').value;
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||el.closest('.tool-box')||document;box.querySelectorAll('.cv-res strong,.result-num').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function ocCalc(){if(ccNegGuard('ocAmt'))return;var gpc=parseFloat(document.getElementById('ocType').value),a=parseFloat(document.getElementById('ocAmt').value)||0,u=document.getElementById('ocUnit').value;
 var g=u==='cup'?a*gpc:u==='g'?a:a*28.3495,c=g/gpc;
 document.getElementById('ocC').textContent=(Math.round(c*100)/100).toString();document.getElementById('ocG').textContent=Math.round(g)+' g';
 document.getElementById('ocO').textContent=(Math.round(g/28.3495*10)/10)+' oz';document.getElementById('ocT').textContent=(Math.round(c*16*10)/10).toString();}

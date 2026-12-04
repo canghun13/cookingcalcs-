@@ -303,7 +303,8 @@
 <script>
 var SHT={boil:['1–2 min','2–3 min','2–3 min','3–4 min','4–5 min'],saute:[null,'1 min per side (2 min total)','1–2 min per side (2–3 min total)','2 min per side (3–4 min total)','2–3 min per side (4–5 min total)'],bake:[null,null,'6–8 min','8–10 min','10–12 min'],grill:[null,null,'1–2 min per side','2 min per side','2–3 min per side'],af:[null,null,'5–6 min','6–8 min','8–10 min']};
 var SHC=[[41,50],[31,40],[26,30],[21,25],[16,20]];
-function shCalc(){var s=+document.getElementById('shS').value,m=document.getElementById('shM').value,n=parseFloat(document.getElementById('shN').value)||0,v=SHT[m][s];
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||el.closest('.tool-box')||document;box.querySelectorAll('.cv-res strong,.result-num').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function shCalc(){if(ccNegGuard('shN'))return;var s=+document.getElementById('shS').value,m=document.getElementById('shM').value,n=parseFloat(document.getElementById('shN').value)||0,v=SHT[m][s];
 document.getElementById('shT').textContent=v||'not listed for this size';document.getElementById('shC').textContent=n>0?Math.round(SHC[s][0]*n)+'–'+Math.round(SHC[s][1]*n):'–';document.getElementById('shD').textContent='145°F, opaque, loose C';
 document.getElementById('shNote').textContent=(v?'From the method tables on this page, for thawed, peeled shrimp in a single layer. ':'The table for this method starts at a larger size; the boiling times cover every size. ')+'The size number is the count per pound, so '+n+' lb of this size is about '+(n>0?Math.round(SHC[s][0]*n)+'–'+Math.round(SHC[s][1]*n):'0')+' shrimp.';}
 shCalc();

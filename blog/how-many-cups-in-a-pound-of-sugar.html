@@ -31,7 +31,7 @@
   "headline": "How Many Cups in a Pound of Sugar? (All Types)",
   "description": "1 pound of granulated sugar = 2¼ cups. Exact cup counts for brown, powdered, and coconut sugar per pound, with a full conversion table for baking.",
   "datePublished": "2026-06-23",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -54,7 +54,7 @@
       "name": "How many cups are in a 5-pound bag of sugar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A standard 5-pound bag of granulated sugar contains approximately 11¼ cups. This is why many large baking recipes list \"1 bag of sugar\" rather than a cup amount — the bag itself is the measurement unit."
+        "text": "A standard 5-pound bag of granulated sugar contains approximately 11⅓ cups (2,268 g at 200 g per cup). This is why many large baking recipes list \"1 bag of sugar\" rather than a cup amount — the bag itself is the measurement unit."
       }
     },
     {
@@ -159,6 +159,24 @@
         <svg viewBox="0 0 420 184" role="img" aria-label="Cups in one pound of sugar by type: granulated 2¼, packed brown 2⅛, raw 2¼, coconut 2½, powdered 3½ to 3¾" xmlns="http://www.w3.org/2000/svg" style="font-family:'Plus Jakarta Sans',Arial,sans-serif"><text x="142.0" y="26.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Granulated</text><rect x="150" y="10" width="119.2" height="24" rx="4" fill="#e8412a" stroke="#c0321c" stroke-width="1"/><text x="275.2" y="26.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">2¼ cups</text><text x="142.0" y="60.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Brown, packed</text><rect x="150" y="44" width="111.8" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="267.8" y="60.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">2⅛ cups</text><text x="142.0" y="94.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Raw / turbinado</text><rect x="150" y="78" width="119.2" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="275.2" y="94.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">2¼ cups</text><text x="142.0" y="128.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Coconut</text><rect x="150" y="112" width="132.3" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="288.3" y="128.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">2½ cups</text><text x="142.0" y="162.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Powdered</text><rect x="150" y="146" width="189.0" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="345.0" y="162.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">3½–3¾ cups</text></svg>
         <figcaption>One pound (454 g) of sugar measured in US cups. Powdered sugar fills far more cups because its fine particles trap air; packed brown sugar slightly fewer than granulated.</figcaption>
       </figure>
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Sugar Pounds to Cups Calculator</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="lcA">Amount</label>
+            <input type="number" id="lcA" min="0" step="any" value="5" oninput="lcCalc()"></div>
+          <div class="form-group"><label for="lcU">Unit</label>
+            <select id="lcU" onchange="lcCalc()"><option value="lb" selected>pounds</option><option value="oz">ounces</option><option value="kg">kilograms</option><option value="g">grams</option><option value="cup">cups</option></select></div>
+          <div class="form-group"><label for="lcT">Type</label>
+            <select id="lcT" onchange="lcCalc()"><option value="200" selected>Granulated white</option><option value="213">Light brown (packed)</option><option value="220">Dark brown (packed)</option><option value="130">Powdered, unsifted</option><option value="120">Powdered, sifted</option><option value="200.1">Turbinado</option><option value="220.1">Demerara</option><option value="180">Coconut sugar</option><option value="200.2">Caster (superfine)</option></select></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="lcCups"></strong>US cups</div>
+          <div><strong id="lcG"></strong>grams</div>
+          <div><strong id="lcLb"></strong>pounds</div>
+          <div><strong id="lcOz"></strong>pounds & ounces</div>
+        </div>
+        <p class="cv-note" id="lcNote"></p>
+      </div>
       <h2>Why Powdered Sugar Is So Different</h2>
       <p>Powdered sugar (also called confectioners' sugar or icing sugar) is granulated sugar ground to an extremely fine powder with a small amount of cornstarch added. Because the particles are so tiny, they pack loosely and leave a lot of air space in the measuring cup. The result is that 1 pound of powdered sugar takes up 3½–4 cups of volume — nearly double the space of the same weight of granulated sugar.</p>
       <p>Whether it's sifted or not matters too: sifted powdered sugar takes up more space because sifting breaks up clumps and adds air. If a recipe says "1 cup powdered sugar, sifted," measure first then sift. If it says "1 cup sifted powdered sugar," sift first then measure.</p>
@@ -172,7 +190,7 @@
           <tr><td>¾ lb</td><td>1⅔ cups</td><td>1⅝ cups</td><td>2⅝–2⅞ cups</td></tr>
           <tr><td>1 lb</td><td>2¼ cups</td><td>2⅛ cups</td><td>3½–3¾ cups</td></tr>
           <tr><td>2 lb</td><td>4½ cups</td><td>4¼ cups</td><td>7–7½ cups</td></tr>
-          <tr><td>5 lb</td><td>11¼ cups</td><td>10⅔ cups</td><td>17½–19 cups</td></tr>
+          <tr><td>5 lb</td><td>11⅓ cups</td><td>10⅔ cups</td><td>17½–19 cups</td></tr>
         </tbody>
       </table>
 
@@ -203,7 +221,7 @@
       <p>A 2-pound bag of granulated white sugar contains approximately 4½ cups. A 2-pound bag of powdered sugar contains approximately 7–8 cups.</p>
 
       <h3>How many cups are in a 5-pound bag of sugar?</h3>
-      <p>A standard 5-pound bag of granulated sugar contains approximately 11¼ cups. This is why many large baking recipes list "1 bag of sugar" rather than a cup amount — the bag itself is the measurement unit.</p>
+      <p>A standard 5-pound bag of granulated sugar contains approximately 11⅓ cups (2,268 g at 200 g per cup). This is why many large baking recipes list "1 bag of sugar" rather than a cup amount — the bag itself is the measurement unit.</p>
 
       <h3>Is a cup of brown sugar the same weight as a cup of white sugar?</h3>
       <p>Close, but not quite. Packed light brown sugar weighs about 213 g per cup and dark brown about 220 g, a little more than granulated sugar's 200 g, because packing squeezes out the air and the molasses adds weight. Loosely spooned, brown sugar weighs less. Recipes that call for brown sugar almost always mean packed, so the standard comparison holds.</p>
@@ -230,6 +248,15 @@
     </div>
   </article>
 </main>
+<script>
+function lcFr(x){var w=Math.floor(x+1e-9),f=Math.round((x-w)*8)/8;if(f==1){w++;f=0;}var m={0:'',0.125:'⅛',0.25:'¼',0.375:'⅜',0.5:'½',0.625:'⅝',0.75:'¾',0.875:'⅞'}[f];return (w||!m?w:'')+m;}
+function lcCalc(){var a=parseFloat(document.getElementById('lcA').value)||0,u=document.getElementById('lcU').value,g=Math.round(+document.getElementById('lcT').value);
+var grams={lb:453.592,oz:28.3495,kg:1000,g:1,cup:g}[u]*a,cups=grams/g;
+document.getElementById('lcCups').textContent=lcFr(cups)+(Math.abs(cups-1)<0.06?' cup':' cups');document.getElementById('lcG').textContent=Math.round(grams).toLocaleString('en-US')+' g';
+document.getElementById('lcLb').textContent=(Math.round(grams/453.592*100)/100)+' lb';var oz=grams/28.3495;document.getElementById('lcOz').textContent=(oz>=16?Math.floor(oz/16)+' lb '+Math.round(oz%16)+' oz':Math.round(oz*10)/10+' oz');
+document.getElementById('lcNote').textContent='Uses '+g+' g per cup for the type selected, from the table on this page. Cups are rounded to the nearest ⅛ cup; weigh it when the recipe is a bake that needs precision.';}
+lcCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

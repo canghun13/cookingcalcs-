@@ -31,7 +31,7 @@
   "headline": "How to Substitute Egg Sizes in Recipes",
   "description": "Learn how to substitute medium, large, extra-large, and jumbo eggs in any recipe.",
   "datePublished": "2026-06-07",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -231,6 +231,23 @@
         <svg viewBox="0 0 389.21402336570696 160" role="img" aria-label="US egg sizes drawn to scale by weight: small 43 g, medium 50 g, large 57 g, extra-large 64 g, jumbo 71 g" xmlns="http://www.w3.org/2000/svg" style="font-family:'Plus Jakarta Sans',Arial,sans-serif"><ellipse cx="40.9" cy="82.7" rx="20.9" ry="27.3" fill="#fde8e5" stroke="#c0321c" stroke-width="1.5"/><text x="40.9" y="132.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">Small</text><text x="40.9" y="150.0" font-size="13" text-anchor="middle" fill="#6b6b6b" font-weight="400">43 g</text><ellipse cx="113.9" cy="81.3" rx="22.0" ry="28.7" fill="#fde8e5" stroke="#c0321c" stroke-width="1.5"/><text x="113.9" y="132.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">Medium</text><text x="113.9" y="150.0" font-size="13" text-anchor="middle" fill="#6b6b6b" font-weight="400">50 g</text><ellipse cx="188.9" cy="80.0" rx="23.0" ry="30.0" fill="#e8412a" stroke="#c0321c" stroke-width="1.5"/><text x="188.9" y="132.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">Large</text><text x="188.9" y="150.0" font-size="13" text-anchor="middle" fill="#6b6b6b" font-weight="400">57 g</text><ellipse cx="265.8" cy="78.8" rx="23.9" ry="31.2" fill="#fde8e5" stroke="#c0321c" stroke-width="1.5"/><text x="265.8" y="132.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">Extra-large</text><text x="265.8" y="150.0" font-size="13" text-anchor="middle" fill="#6b6b6b" font-weight="400">64 g</text><ellipse cx="344.5" cy="77.7" rx="24.7" ry="32.3" fill="#fde8e5" stroke="#c0321c" stroke-width="1.5"/><text x="344.5" y="132.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">Jumbo</text><text x="344.5" y="150.0" font-size="13" text-anchor="middle" fill="#6b6b6b" font-weight="400">71 g</text></svg>
         <figcaption>US egg sizes drawn to scale by weight in the shell (USDA weight classes). Recipes assume large. Swap by weight, not by count: 3 large eggs (171 g) is about 3½ medium or 2½ jumbo.</figcaption>
       </figure>
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Egg Size Swap Calculator</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="esN">Recipe calls for</label>
+            <input type="number" id="esN" min="0.5" max="48" step="0.5" value="3" oninput="esCalc()"></div>
+          <div class="form-group"><label for="esA">Size in recipe</label>
+            <select id="esA" onchange="esCalc()"><option value="35">Small</option><option value="44">Medium</option><option value="50" selected>Large</option><option value="56">Extra-large</option><option value="63">Jumbo</option></select></div>
+          <div class="form-group"><label for="esB">Eggs you have</label>
+            <select id="esB" onchange="esCalc()"><option value="35">Small</option><option value="44" selected>Medium</option><option value="50">Large</option><option value="56">Extra-large</option><option value="63">Jumbo</option></select></div>
+        </div>
+        <div class="cv-res">
+          <div style="grid-column:span 2"><strong id="esUse"></strong>use</div>
+          <div><strong id="esExact"></strong>exact equivalent</div>
+          <div><strong id="esG"></strong>egg needed (no shell)</div>
+        </div>
+        <p class="cv-note" id="esNote"></p>
+      </div>
       <h2>Medium Eggs to Large Eggs Conversion</h2>
       <p>This is the most common substitution. A medium egg (44g) is about 88% of a large egg (50g) by weight. For most recipes, you can substitute 1:1 without noticing a difference. For recipes using 3 or more eggs, add 1 extra medium egg for every 4 large eggs called for to compensate for the size difference.</p>
       <table class="ref-table">
@@ -402,6 +419,18 @@
       </div>
   </article>
 </main>
+<script>
+var ESN={35:'small',44:'medium',50:'large',56:'extra-large',63:'jumbo'};
+function esCalc(){var n=parseFloat(document.getElementById('esN').value)||0,a=+document.getElementById('esA').value,b=+document.getElementById('esB').value;
+var g=n*a,x=g/b,w=Math.floor(x+1e-9),rem=g-w*b,use,note;
+document.getElementById('esExact').textContent=(Math.round(x*10)/10)+' '+ESN[b];document.getElementById('esG').textContent=Math.round(g)+' g';
+if(n<=0){document.getElementById('esUse').textContent='–';return;}
+if(rem<b*0.25){use=w+' '+ESN[b]+' egg'+(w==1?'':'s');note=rem>=3?'That is '+Math.round(rem)+' g short of the recipe — close enough for most cooking; add a splash of milk to a batter if you like.':'Practically exact.';}
+else if(rem>b*0.75){use=(w+1)+' '+ESN[b]+' eggs';note='That is '+Math.round(b-rem)+' g more egg than the recipe — fine for scrambles and custards; in a cake, hold back a little of the last egg.';}
+else{var tb=Math.round(rem/15.2*2)/2;use=(w?w+' '+ESN[b]+(w==1?' egg':' eggs')+' + ':'')+(tb<1?'½':tb)+' tbsp beaten egg';note='Beat one more egg and add '+Math.round(rem)+' g of it (about '+(tb<1?'½':tb)+' tbsp). Use the rest for an egg wash.';}
+document.getElementById('esUse').textContent=use;document.getElementById('esNote').textContent='Based on the out-of-shell weights in the table above ('+a+' g per '+ESN[a]+' egg, '+b+' g per '+ESN[b]+'). '+note;}
+esCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

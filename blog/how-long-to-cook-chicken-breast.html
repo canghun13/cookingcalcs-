@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Chicken Breast at Every Temperature",
   "description": "Exact cooking times for chicken breast at 350F, 375F, 400F, 425F across all methods.",
   "datePublished": "2026-05-10",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -160,6 +160,24 @@
       </figure>
       <p>Always let chicken rest 5 minutes after removing from the oven. Internal temperature will rise another 3–5°F during resting.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Chicken Breast Timing Planner</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="cbR">Breast</label>
+            <select id="cbR" onchange="cbCalc()"><option value="0" selected>Boneless, 6 oz</option><option value="1">Boneless, 8 oz</option><option value="2">Bone-in</option></select></div>
+          <div class="form-group"><label for="cbC">Oven</label>
+            <select id="cbC" onchange="cbCalc()"><option value="0">350°F</option><option value="1">375°F</option><option value="2" selected>400°F</option><option value="3">425°F</option></select></div>
+          <div class="form-group"><label for="cbD">Eat at</label>
+            <input type="time" id="cbD" value="18:00" oninput="cbCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="cbT"></strong>cook time</div>
+          <div><strong id="cbP"></strong>done at</div>
+          <div><strong id="cbI"></strong>into the oven by</div>
+          <div><strong id="cbK"></strong>rest</div>
+        </div>
+        <p class="cv-note">Times from the table above, for breasts straight from the fridge. Thicker breasts land at the long end; pounding to an even thickness makes the timing more reliable.</p>
+      </div>
       <h2>The 400°F Sweet Spot</h2>
       <p>Most chefs prefer 400°F for baked chicken breast. It's hot enough to get light browning on the outside while keeping the inside juicy. At 350°F the chicken tends to steam rather than roast, which results in a less flavorful exterior. At 425°F you get better browning but a narrower margin before it dries out.</p>
 
@@ -224,6 +242,17 @@
     </div>
   </article>
 </main>
+<script>
+var cbCELLS=[[[25, 30], [20, 25], [18, 22], [15, 18]], [[30, 35], [25, 30], [22, 26], [18, 22]], [[45, 55], [40, 50], [35, 45], [30, 40]]],cbPULL="165°F (74°C)";
+function cbH(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+' hr'+(r?' '+r+' min':'')):r+' min';}
+function cbCalc(){var r=+document.getElementById('cbR').value,c=+document.getElementById('cbC').value,v=cbCELLS[r][c];
+var x=document.getElementById('cbX');document.getElementById('cbP').textContent=x?cbPULL[+x.value]:cbPULL;document.getElementById('cbK').textContent='5 min';
+if(!v){document.getElementById('cbT').textContent='not listed';document.getElementById('cbI').textContent='–';return;}
+document.getElementById('cbT').textContent=v[0]==v[1]?cbH(v[0]):(v[1]<60?v[0]+'–'+v[1]+' min':cbH(v[0])+' – '+cbH(v[1]));
+var t=(document.getElementById('cbD').value||'18:00').split(':'),s=(+t[0])*60+(+t[1])-v[1]-5;s=((s%1440)+1440)%1440;var hh=Math.floor(s/60),mm=s%60;
+document.getElementById('cbI').textContent=(hh%12||12)+':'+(mm<10?'0':'')+mm+(hh<12?' am':' pm');}
+cbCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

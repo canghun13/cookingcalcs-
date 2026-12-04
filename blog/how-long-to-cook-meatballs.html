@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Meatballs – Times by Size, Temperature, and Method",
   "description": "Meatball cook times by size and oven temperature, why some recipes say 160°F and others say 165°F, oven vs pan vs simmering in sauce, and what actually causes dry meatballs.",
   "datePublished": "2026-07-27",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -156,6 +156,26 @@
       </figure>
       <p>Size changes cook time more than most people expect — a 2-inch meatball has roughly triple the volume of a 1-inch one, so heat has much farther to travel to reach the center. If a batch has mixed sizes, sort them before baking or the small ones will be overdone by the time the large ones catch up.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Meatball Timing Planner</h3>
+        <div class="cv-grid cv4">
+          <div class="form-group"><label for="mbR">Size</label>
+            <select id="mbR" onchange="mbCalc()"><option value="0">1 inch</option><option value="1" selected>1½ inch</option><option value="2">2 inch</option></select></div>
+          <div class="form-group"><label for="mbC">Oven</label>
+            <select id="mbC" onchange="mbCalc()"><option value="0">350°F</option><option value="1">375°F</option><option value="2" selected>400°F</option><option value="3">425°F</option></select></div>
+          <div class="form-group"><label for="mbX">Meat</label>
+            <select id="mbX" onchange="mbCalc()"><option value="0" selected>Beef, pork or a blend</option><option value="1">Turkey or chicken</option></select></div>
+          <div class="form-group"><label for="mbD">Eat at</label>
+            <input type="time" id="mbD" value="18:00" oninput="mbCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="mbT"></strong>cook time</div>
+          <div><strong id="mbP"></strong>done at</div>
+          <div><strong id="mbI"></strong>into the oven by</div>
+          <div><strong id="mbK"></strong>rest</div>
+        </div>
+        <p class="cv-note">Times from the table above, for meatballs baked on a sheet pan straight from the fridge. Check the center of the largest one with a thermometer.</p>
+      </div>
       <h2>Why Recipes Disagree: 160°F vs 165°F</h2>
       <p>Both numbers are correct — they're just for different meats. This is the single most common source of confusion in meatball recipes online, since most posts don't clarify which one they're using.</p>
       <table class="ref-table">
@@ -213,6 +233,17 @@
     </div>
   </article>
 </main>
+<script>
+var mbCELLS=[[[22, 26], [19, 22], [15, 18], [12, 15]], [[26, 30], [22, 26], [18, 22], [15, 19]], [[32, 36], [28, 32], [24, 28], [21, 25]]],mbPULL=["160°F (71°C)", "165°F (74°C)"];
+function mbH(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+' hr'+(r?' '+r+' min':'')):r+' min';}
+function mbCalc(){var r=+document.getElementById('mbR').value,c=+document.getElementById('mbC').value,v=mbCELLS[r][c];
+var x=document.getElementById('mbX');document.getElementById('mbP').textContent=x?mbPULL[+x.value]:mbPULL;document.getElementById('mbK').textContent='none needed';
+if(!v){document.getElementById('mbT').textContent='not listed';document.getElementById('mbI').textContent='–';return;}
+document.getElementById('mbT').textContent=v[0]==v[1]?mbH(v[0]):(v[1]<60?v[0]+'–'+v[1]+' min':mbH(v[0])+' – '+mbH(v[1]));
+var t=(document.getElementById('mbD').value||'18:00').split(':'),s=(+t[0])*60+(+t[1])-v[1]-0;s=((s%1440)+1440)%1440;var hh=Math.floor(s/60),mm=s%60;
+document.getElementById('mbI').textContent=(hh%12||12)+':'+(mm<10?'0':'')+mm+(hh<12?' am':' pm');}
+mbCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

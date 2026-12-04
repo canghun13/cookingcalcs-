@@ -31,7 +31,7 @@
   "headline": "How Many Cups in a Pound of Flour?",
   "description": "Exact cup counts for all-purpose, bread, cake, and whole wheat flour by pound.",
   "datePublished": "2026-05-26",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -153,6 +153,24 @@
         <svg viewBox="0 0 420 184" role="img" aria-label="Cups in one pound of flour by type, spooned and leveled: all-purpose 3¾, bread 3½, cake 4½, whole wheat 3¾, almond 4" xmlns="http://www.w3.org/2000/svg" style="font-family:'Plus Jakarta Sans',Arial,sans-serif"><text x="142.0" y="26.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">All-purpose</text><rect x="150" y="10" width="158.8" height="24" rx="4" fill="#e8412a" stroke="#c0321c" stroke-width="1"/><text x="314.8" y="26.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">3¾ cups</text><text x="142.0" y="60.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Bread</text><rect x="150" y="44" width="146.5" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="302.5" y="60.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">3½ cups</text><text x="142.0" y="94.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Cake</text><rect x="150" y="78" width="190.5" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="346.5" y="94.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">4½ cups</text><text x="142.0" y="128.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Whole wheat</text><rect x="150" y="112" width="158.8" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="314.8" y="128.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">3¾ cups</text><text x="142.0" y="162.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Almond</text><rect x="150" y="146" width="170.1" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="326.1" y="162.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">4 cups</text></svg>
         <figcaption>Cups per pound of flour, spooned and leveled (the same grams per cup as the cups to grams converter). Scooping straight from the bag packs 15–20% more into each cup, so you would get fewer cups.</figcaption>
       </figure>
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Flour Pounds to Cups Calculator</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="lcA">Amount</label>
+            <input type="number" id="lcA" min="0" step="any" value="5" oninput="lcCalc()"></div>
+          <div class="form-group"><label for="lcU">Unit</label>
+            <select id="lcU" onchange="lcCalc()"><option value="lb" selected>pounds</option><option value="oz">ounces</option><option value="kg">kilograms</option><option value="g">grams</option><option value="cup">cups</option></select></div>
+          <div class="form-group"><label for="lcT">Type</label>
+            <select id="lcT" onchange="lcCalc()"><option value="120" selected>All-purpose</option><option value="130">Bread flour</option><option value="100">Cake flour</option><option value="120.1">Whole wheat</option><option value="128">Rye flour</option><option value="112">Almond flour</option></select></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="lcCups"></strong>US cups</div>
+          <div><strong id="lcG"></strong>grams</div>
+          <div><strong id="lcLb"></strong>pounds</div>
+          <div><strong id="lcOz"></strong>pounds & ounces</div>
+        </div>
+        <p class="cv-note" id="lcNote"></p>
+      </div>
       <h2>Why the Number Varies So Much</h2>
       <p>Flour isn't a uniform substance — each type has a different density, particle size, and tendency to compact. Cake flour is finely milled and light, so a cup of it weighs less than a cup of denser whole wheat flour. This is the core reason why measuring flour by volume is unreliable for anything that requires precision.</p>
       <p>On top of that, how you fill the cup matters enormously. Scooping directly from the bag compresses the flour and can add 20–30% more weight than the spoon-and-level method. The figures in the table above use the spoon-and-level standard (spoon flour into the cup, then level off the top with a straight edge).</p>
@@ -216,6 +234,15 @@
     </div>
   </article>
 </main>
+<script>
+function lcFr(x){var w=Math.floor(x+1e-9),f=Math.round((x-w)*8)/8;if(f==1){w++;f=0;}var m={0:'',0.125:'⅛',0.25:'¼',0.375:'⅜',0.5:'½',0.625:'⅝',0.75:'¾',0.875:'⅞'}[f];return (w||!m?w:'')+m;}
+function lcCalc(){var a=parseFloat(document.getElementById('lcA').value)||0,u=document.getElementById('lcU').value,g=Math.round(+document.getElementById('lcT').value);
+var grams={lb:453.592,oz:28.3495,kg:1000,g:1,cup:g}[u]*a,cups=grams/g;
+document.getElementById('lcCups').textContent=lcFr(cups)+(Math.abs(cups-1)<0.06?' cup':' cups');document.getElementById('lcG').textContent=Math.round(grams).toLocaleString('en-US')+' g';
+document.getElementById('lcLb').textContent=(Math.round(grams/453.592*100)/100)+' lb';var oz=grams/28.3495;document.getElementById('lcOz').textContent=(oz>=16?Math.floor(oz/16)+' lb '+Math.round(oz%16)+' oz':Math.round(oz*10)/10+' oz');
+document.getElementById('lcNote').textContent='Uses '+g+' g per cup for the type selected, from the table on this page. Cups are rounded to the nearest ⅛ cup; weigh it when the recipe is a bake that needs precision.';}
+lcCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

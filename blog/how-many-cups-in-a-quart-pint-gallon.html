@@ -31,7 +31,7 @@
   "headline": "How Many Cups in a Quart, Pint, and Gallon?",
   "description": "1 quart = 4 cups, 1 pint = 2 cups, 1 gallon = 16 cups. Complete US liquid measurement conversion table with an interactive calculator.",
   "datePublished": "2026-07-04",
-  "dateModified": "2026-11-12",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -168,6 +168,25 @@
         </tbody>
       </table>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Cups, Pints, Quarts and Gallons Converter</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="qtA">Amount</label>
+            <input type="number" id="qtA" min="0" step="any" value="3" oninput="qtCalc()"></div>
+          <div class="form-group"><label for="qtU">Unit</label>
+            <select id="qtU" onchange="qtCalc()"><option value="cup">cups</option><option value="pint">pints</option><option value="quart" selected>quarts</option><option value="half">half-gallons</option><option value="gallon">gallons</option><option value="floz">fl oz</option><option value="ml">ml</option><option value="l">liters</option></select></div>
+          <div class="form-group"><label for="qtS">Pints, quarts, gallons</label>
+            <select id="qtS" onchange="qtCalc()"><option value="us" selected>US</option><option value="uk">UK imperial</option></select></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="qtCups"></strong>US cups</div>
+          <div><strong id="qtQt"></strong>quarts</div>
+          <div><strong id="qtGal"></strong>gallons</div>
+          <div><strong id="qtMl"></strong>metric</div>
+          <div style="grid-column:span 2"><strong id="qtMix"></strong>measure it as</div>
+        </div>
+        <p class="cv-note" id="qtNote"></p>
+      </div>
       <h2>How They All Connect</h2>
       <p>The easiest way to remember the relationship is that each unit doubles the one before it, except going from quart to gallon, which is a 4x jump:</p>
       <p>1 pint = 2 cups<br>1 quart = 2 pints = 4 cups<br>1 gallon = 4 quarts = 8 pints = 16 cups</p>
@@ -269,6 +288,21 @@
     </div>
   </article>
 </main>
+<script>
+var QT={us:{pint:473.176,quart:946.353,gallon:3785.41,floz:29.5735},uk:{pint:568.261,quart:1136.52,gallon:4546.09,floz:28.4131}};
+function qtF(x){var r=Math.round(x*100)/100;return r.toLocaleString('en-US');}
+function qtCalc(){var a=parseFloat(document.getElementById('qtA').value)||0,u=document.getElementById('qtU').value,sy=document.getElementById('qtS').value,K=QT[sy],cup=236.588;
+var ml={cup:cup,pint:K.pint,quart:K.quart,half:K.gallon/2,gallon:K.gallon,floz:K.floz,ml:1,l:1000}[u]*a;
+document.getElementById('qtCups').textContent=qtF(ml/cup);document.getElementById('qtQt').textContent=qtF(ml/K.quart);document.getElementById('qtGal').textContent=qtF(ml/K.gallon);
+document.getElementById('qtMl').textContent=ml>=1000?qtF(ml/1000)+' L':Math.round(ml)+' ml';
+var parts=[],rem=ml,units=[['gallon',K.gallon],['quart',K.quart],['pint',K.pint]];
+units.forEach(function(x){var n=Math.floor(rem/x[1]+1e-6);if(n>0){parts.push(n+' '+x[0]+(n>1?'s':''));rem-=n*x[1];}});
+if(sy=='us'){var c=Math.floor(rem/cup+1e-6);if(c>0){parts.push(c+' cup');rem-=c*cup;}var tb=Math.round(rem/14.787);if(tb>=1)parts.push(tb+' tbsp');}
+else{var mm=Math.round(rem);if(mm>=5)parts.push(mm+' ml');}
+document.getElementById('qtMix').textContent=parts.length?parts.join(' + '):'less than 1 tbsp';
+document.getElementById('qtNote').textContent=(sy=='uk'?'UK imperial: pint 568 ml (20 UK fl oz), quart 1.14 L, gallon 4.55 L — about 20% larger than US. Cups are always US cups (236.6 ml) here. ':'US liquid measures: 2 cups = 1 pint, 2 pints = 1 quart, 4 quarts = 1 gallon. ')+'"Measure it as" breaks the amount into the fewest standard containers, largest first.';}
+qtCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

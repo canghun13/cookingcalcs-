@@ -31,7 +31,7 @@
   "headline": "How Many Eggs in a Cup? Whole Eggs, Whites & Yolks Measured",
   "description": "How many eggs make a cup? About 5 large whole eggs fill 1 cup. Exact counts by egg size for whole eggs, whites, and yolks.",
   "datePublished": "2026-06-12",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -161,6 +161,25 @@
         <svg viewBox="0 0 420 184" role="img" aria-label="Whole eggs needed to fill one US cup by size: small 6, medium 5½, large 5, extra-large 4½, jumbo 4" xmlns="http://www.w3.org/2000/svg" style="font-family:'Plus Jakarta Sans',Arial,sans-serif"><text x="102.0" y="26.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Small</text><rect x="110" y="10" width="230.2" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="346.2" y="26.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">6 eggs</text><text x="102.0" y="60.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Medium</text><rect x="110" y="44" width="197.9" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="313.9" y="60.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">5½ eggs</text><text x="102.0" y="94.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Large</text><rect x="110" y="78" width="173.5" height="24" rx="4" fill="#e8412a" stroke="#c0321c" stroke-width="1"/><text x="289.5" y="94.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">5 eggs</text><text x="102.0" y="128.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Extra-large</text><rect x="110" y="112" width="154.5" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="270.5" y="128.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">4½ eggs</text><text x="102.0" y="162.8" font-size="13" text-anchor="end" fill="#3a3a3a" font-weight="600">Jumbo</text><rect x="110" y="146" width="139.2" height="24" rx="4" fill="#fde8e5" stroke="#c0321c" stroke-width="1"/><text x="255.2" y="162.8" font-size="13" text-anchor="start" fill="#3a3a3a" font-weight="400">4 eggs</text></svg>
         <figcaption>Beaten whole eggs per 1-cup (237 ml) measure, by size. The counts match the American Egg Board's egg equivalents: 6 small, 5 medium or large, 4 extra-large or jumbo.</figcaption>
       </figure>
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Eggs by the Cup Calculator</h3>
+        <div class="cv-grid cv4">
+          <div class="form-group"><label for="ecA">Amount</label>
+            <input type="number" id="ecA" min="0" step="any" value="1" oninput="ecCalc()"></div>
+          <div class="form-group"><label for="ecU">Unit</label>
+            <select id="ecU" onchange="ecCalc()"><option value="236.6" selected>cups</option><option value="14.79">tablespoons</option><option value="1">ml</option><option value="egg">eggs (count)</option></select></div>
+          <div class="form-group"><label for="ecP">Part</label>
+            <select id="ecP" onchange="ecCalc()"><option value="w" selected>Whole eggs</option><option value="wh">Whites</option><option value="y">Yolks</option></select></div>
+          <div class="form-group"><label for="ecS">Egg size</label>
+            <select id="ecS" onchange="ecCalc()"><option value="0">Small</option><option value="1">Medium</option><option value="2" selected>Large</option><option value="3">Extra-large</option><option value="4">Jumbo</option></select></div>
+        </div>
+        <div class="cv-res">
+          <div style="grid-column:span 2"><strong id="ecN"></strong><span id="ecNl"></span></div>
+          <div><strong id="ecMl"></strong>volume</div>
+          <div><strong id="ecTb"></strong>tablespoons</div>
+        </div>
+        <p class="cv-note" id="ecNote"></p>
+      </div>
       <h2>Egg Whites Per Cup</h2>
       <table class="ref-table">
         <thead><tr><th>Egg size</th><th>White volume per egg</th><th>Whites per 1 cup</th></tr></thead>
@@ -246,6 +265,15 @@
       </div>
   </article>
 </main>
+<script>
+var ECV={w:[37,43,49,55,61],wh:[24,28,32,36,40],y:[12,15,17,19,21]},ECN={w:'whole egg',wh:'white',y:'yolk'},ECS=['small','medium','large','extra-large','jumbo'];
+function ecCalc(){var a=parseFloat(document.getElementById('ecA').value)||0,u=document.getElementById('ecU').value,p=document.getElementById('ecP').value,s=+document.getElementById('ecS').value,v=ECV[p][s],ml,n;
+if(u=='egg'){n=a;ml=a*v;var c=ml/236.6;document.getElementById('ecN').textContent=(Math.round(c*100)/100)+' cup'+(Math.abs(c-1)<0.005?'':'s');document.getElementById('ecNl').textContent='from '+a+' '+ECS[s]+' '+ECN[p]+(a==1?'':'s');}
+else{ml=a*parseFloat(u);n=ml/v;var up=Math.ceil(n-0.15);document.getElementById('ecN').textContent='about '+(Math.round(n*10)/10)+' → use '+up;document.getElementById('ecNl').textContent=ECS[s]+' '+ECN[p]+'s';}
+document.getElementById('ecMl').textContent=Math.round(ml)+' ml';document.getElementById('ecTb').textContent=(Math.round(ml/14.79*4)/4)+' tbsp';
+document.getElementById('ecNote').textContent='Uses '+v+' ml per '+ECS[s]+' '+ECN[p]+', from the tables on this page. Egg volume varies a little from egg to egg, so crack a spare and measure — leftover raw egg keeps 2–4 days in the fridge (USDA).';}
+ecCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

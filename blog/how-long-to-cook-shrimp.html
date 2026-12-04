@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Shrimp: Boil, Sauté, Bake, and Grill Times",
   "description": "Exact cook times for shrimp by method and size. Boiled, sautéed, baked, and grilled — plus the visual cues and internal temperature that tell you they're done.",
   "datePublished": "2026-05-31",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -241,6 +241,23 @@
       </table>
       <p>Toss shrimp lightly in oil first so they crisp instead of steaming. Arrange in a single layer with space between each — cook in batches if needed rather than stacking them. Shake the basket or flip halfway through for even browning. No preheating needed for most air fryer models, but add a minute if yours runs cooler.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Shrimp Time Finder</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="shS">Size (count per lb)</label>
+            <select id="shS" onchange="shCalc()"><option value="0">Small (41/50)</option><option value="1">Medium (31/40)</option><option value="2" selected>Large (26/30)</option><option value="3">Extra large (21/25)</option><option value="4">Jumbo (16/20)</option></select></div>
+          <div class="form-group"><label for="shM">Method</label>
+            <select id="shM" onchange="shCalc()"><option value="boil">Boiled</option><option value="saute" selected>Sautéed, medium-high</option><option value="bake">Baked, 400°F</option><option value="grill">Grilled, medium-high</option><option value="af">Air fryer, 380°F</option></select></div>
+          <div class="form-group"><label for="shN">Pounds of shrimp</label>
+            <input type="number" id="shN" min="0" step="0.25" value="1" oninput="shCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div style="grid-column:span 2"><strong id="shT"></strong>cook time</div>
+          <div><strong id="shC"></strong>shrimp (approx.)</div>
+          <div><strong id="shD"></strong>done at</div>
+        </div>
+        <p class="cv-note" id="shNote"></p>
+      </div>
       <h2>How to Tell When Shrimp Are Done</h2>
       <p>The two most reliable visual cues are color and shape. Raw shrimp are translucent and grey. As they cook, they turn pink and opaque. A perfectly cooked shrimp curls into a loose C shape — if it curls into a tight O, it's overcooked.</p>
       <p>The flesh should be white and opaque all the way through, with no translucent grey center. If you cut one open and it's still grey in the middle, it needs another 30–60 seconds.</p>
@@ -283,6 +300,14 @@
       </div>
   </article>
 </main>
+<script>
+var SHT={boil:['1–2 min','2–3 min','2–3 min','3–4 min','4–5 min'],saute:[null,'1 min per side (2 min total)','1–2 min per side (2–3 min total)','2 min per side (3–4 min total)','2–3 min per side (4–5 min total)'],bake:[null,null,'6–8 min','8–10 min','10–12 min'],grill:[null,null,'1–2 min per side','2 min per side','2–3 min per side'],af:[null,null,'5–6 min','6–8 min','8–10 min']};
+var SHC=[[41,50],[31,40],[26,30],[21,25],[16,20]];
+function shCalc(){var s=+document.getElementById('shS').value,m=document.getElementById('shM').value,n=parseFloat(document.getElementById('shN').value)||0,v=SHT[m][s];
+document.getElementById('shT').textContent=v||'not listed for this size';document.getElementById('shC').textContent=n>0?Math.round(SHC[s][0]*n)+'–'+Math.round(SHC[s][1]*n):'–';document.getElementById('shD').textContent='145°F, opaque, loose C';
+document.getElementById('shNote').textContent=(v?'From the method tables on this page, for thawed, peeled shrimp in a single layer. ':'The table for this method starts at a larger size; the boiling times cover every size. ')+'The size number is the count per pound, so '+n+' lb of this size is about '+(n>0?Math.round(SHC[s][0]*n)+'–'+Math.round(SHC[s][1]*n):'0')+' shrimp.';}
+shCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

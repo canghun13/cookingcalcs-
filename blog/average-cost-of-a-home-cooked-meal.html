@@ -31,7 +31,7 @@
   "headline": "Average Cost of a Home-Cooked Meal (2026 Data + Calculator)",
   "description": "What does the average home-cooked meal actually cost per person? Real US benchmarks by meal type and budget level, plus how to calculate your own.",
   "datePublished": "2026-07-10",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -192,6 +192,26 @@
       </figure>
       <p style="margin-top:1rem;">That is where the $3–6 range at the top of this page comes from: the low-cost plan sits around $3 a meal and the liberal plan a little over $5. Breakfast usually costs less than an even third of the day and dinner more, which is why the meal-type table spreads wider. Source: USDA Food and Nutrition Service, <a href="https://www.fns.usda.gov/research/cnpp/usda-food-plans/cost-food-monthly-reports" target="_blank" rel="noopener">Official USDA Food Plans: Cost of Food at Home at Three Levels, U.S. Average, May 2026</a>. The USDA updates these figures monthly.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Home Cooking Cost Calculator</h3>
+        <div class="cv-grid cv4">
+          <div class="form-group"><label for="acW">Women (19–50)</label>
+            <input type="number" id="acW" min="0" step="1" value="1" oninput="acCalc()"></div>
+          <div class="form-group"><label for="acM">Men (19–50)</label>
+            <input type="number" id="acM" min="0" step="1" value="1" oninput="acCalc()"></div>
+          <div class="form-group"><label for="acP">USDA plan</label>
+            <select id="acP" onchange="acCalc()"><option value="0">Low-cost</option><option value="1" selected>Moderate-cost</option><option value="2">Liberal</option></select></div>
+          <div class="form-group"><label for="acR">Restaurant meal ($)</label>
+            <input type="number" id="acR" min="0" step="0.5" value="16" oninput="acCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="acWk"></strong>per week at home</div>
+          <div><strong id="acMo"></strong>per month at home</div>
+          <div><strong id="acPm"></strong>per meal, per person</div>
+          <div><strong id="acOut"></strong>same meals eaten out, per week</div>
+        </div>
+        <p class="cv-note" id="acNote"></p>
+      </div>
       <h2>What Home Cooking Costs Per Month and Per Year</h2>
       <p>The same USDA report gives monthly costs. Multiplied by 12, that is roughly what one adult (19–50) spends a year cooking every meal at home:</p>
       <table class="ref-table">
@@ -260,6 +280,16 @@
     </div>
   </article>
 </main>
+<script>
+var ACW=[[63.40,72.90],[77.50,91.60],[98.80,111.80]],ACM=[[274.80,316.00],[335.60,397.00],[427.90,484.60]];
+function acD(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function acCalc(){var w=Math.max(0,Math.floor(+document.getElementById('acW').value||0)),m=Math.max(0,Math.floor(+document.getElementById('acM').value||0)),p=+document.getElementById('acP').value,r=+document.getElementById('acR').value||0,n=w+m;
+var wk=w*ACW[p][0]+m*ACW[p][1],mo=w*ACM[p][0]+m*ACM[p][1];
+document.getElementById('acWk').textContent=acD(wk);document.getElementById('acMo').textContent=acD(mo);document.getElementById('acPm').textContent=n?acD(wk/(21*n)):'–';
+document.getElementById('acOut').textContent=acD(21*n*r);
+document.getElementById('acNote').textContent='USDA food plan costs for May 2026 (the tables on this page), 21 meals a week per person. The eating-out figure multiplies the same 21 meals by your restaurant price, before tax and tip. Children, teens and adults over 50 have different USDA allowances, so treat this as an estimate for other ages.';}
+acCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

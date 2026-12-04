@@ -31,7 +31,7 @@
   "headline": "How Long Can Food Sit Out? The 2-Hour Rule Explained",
   "description": "How long cooked food and perishables can safely sit at room temperature — the USDA 2-hour rule, the hot-weather exception, and what happens in the danger zone.",
   "datePublished": "2026-07-18",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -143,6 +143,25 @@
         <svg viewBox="0 0 420 158" role="img" aria-label="Perishable food can sit out for up to 2 hours at room temperature, or 1 hour above 90°F, before it should be thrown away" xmlns="http://www.w3.org/2000/svg" style="font-family:'Plus Jakarta Sans',Arial,sans-serif"><text x="210.0" y="18.0" font-size="13" text-anchor="middle" fill="#3a3a3a" font-weight="600">How long perishable food can sit out</text><text x="130.0" y="52.0" font-size="12" text-anchor="end" fill="#3a3a3a" font-weight="600">Room temperature</text><text x="130.0" y="67.0" font-size="11" text-anchor="end" fill="#6b6b6b" font-weight="400">up to 90°F</text><rect x="138" y="34" width="180.0" height="28" rx="4" fill="#fde8e5" stroke="#c0321c"/><text x="228.0" y="53.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">2 hours</text><rect x="318.0" y="34" width="90.0" height="28" rx="4" fill="#e8412a"/><text x="363.0" y="53.0" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">discard</text><text x="130.0" y="104.0" font-size="12" text-anchor="end" fill="#3a3a3a" font-weight="600">Hot day</text><text x="130.0" y="119.0" font-size="11" text-anchor="end" fill="#6b6b6b" font-weight="400">above 90°F</text><rect x="138" y="86" width="90.0" height="28" rx="4" fill="#fde8e5" stroke="#c0321c"/><text x="183.0" y="105.0" font-size="12" text-anchor="middle" fill="#3a3a3a" font-weight="600">1 hour</text><rect x="228.0" y="86" width="180.0" height="28" rx="4" fill="#e8412a"/><text x="318.0" y="105.0" font-size="12" text-anchor="middle" fill="#fff" font-weight="700">discard</text><text x="138.0" y="150.0" font-size="11" text-anchor="middle" fill="#6b6b6b" font-weight="400">0 h</text><text x="228.0" y="150.0" font-size="11" text-anchor="middle" fill="#6b6b6b" font-weight="400">1 h</text><text x="318.0" y="150.0" font-size="11" text-anchor="middle" fill="#6b6b6b" font-weight="400">2 h</text><text x="408.0" y="150.0" font-size="11" text-anchor="middle" fill="#6b6b6b" font-weight="400">3 h</text></svg>
         <figcaption>The USDA rule: refrigerate perishable food within 2 hours, or within 1 hour when it is above 90°F. Time already spent out adds up — it does not reset.</figcaption>
       </figure>
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">2-Hour Rule Checker</h3>
+        <div class="cv-grid cv4">
+          <div class="form-group"><label for="soF">Food</label>
+            <select id="soF" onchange="soCalc()"><option value="p" selected>Perishable (meat, dairy, eggs, cooked rice…)</option><option value="s">Shelf-stable (whole fruit, bread, hard cheese…)</option></select></div>
+          <div class="form-group"><label for="soT">Where it sat</label>
+            <select id="soT" onchange="soCalc()"><option value="120" selected>Room temperature, up to 90°F</option><option value="60">Above 90°F (hot day, car, outdoors)</option></select></div>
+          <div class="form-group"><label for="soM">Out this time (min)</label>
+            <input type="number" id="soM" min="0" step="5" value="45" oninput="soCalc()"></div>
+          <div class="form-group"><label for="soE">Earlier today (min)</label>
+            <input type="number" id="soE" min="0" step="5" value="0" oninput="soCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div style="grid-column:span 2"><strong id="soV"></strong>verdict</div>
+          <div><strong id="soL"></strong>time left</div>
+          <div><strong id="soBy"></strong>in the fridge by</div>
+        </div>
+        <p class="cv-note" id="soNote"></p>
+      </div>
       <h2>Why 2 Hours, Specifically?</h2>
       <p>Bacteria that cause foodborne illness grow fastest between <strong>40°F and 140°F (4-60°C)</strong> — commonly called the "danger zone." Under favorable conditions, some bacteria can double in number in as little as 20 minutes. Two hours in the danger zone is roughly the point where that growth reaches levels that can realistically cause illness, even though the food's appearance, smell, and taste usually haven't changed at all. That's the part that trips people up — the 2-hour clock is running whether or not anything seems wrong.</p>
 
@@ -192,6 +211,15 @@
     </div>
   </article>
 </main>
+<script>
+function soCalc(){var p=document.getElementById('soF').value,lim=+document.getElementById('soT').value,m=Math.max(0,parseFloat(document.getElementById('soM').value)||0),e=Math.max(0,parseFloat(document.getElementById('soE').value)||0),t=m+e,V=document.getElementById('soV'),L=document.getElementById('soL'),B=document.getElementById('soBy'),N=document.getElementById('soNote');
+if(p=='s'){V.textContent='Not covered by the 2-hour rule';L.textContent='–';B.textContent='–';N.textContent='Shelf-stable foods can sit out much longer, though flavor and texture still decline. A mixed dish with meat, dairy or egg in it counts as perishable.';return;}
+var left=lim-t;if(left>0){V.textContent='Still within the limit — refrigerate it';L.textContent=(left>=60?Math.floor(left/60)+' hr ':'')+(left%60?Math.round(left%60)+' min':'');
+var d=new Date(Date.now()+left*60000),h=d.getHours(),mm=d.getMinutes();B.textContent=(h%12||12)+':'+(mm<10?'0':'')+mm+(h<12?' am':' pm');}
+else{V.textContent='Over the limit — throw it out';L.textContent='0 min';B.textContent='too late';}
+N.textContent='USDA limit: '+(lim==60?'1 hour above 90°F':'2 hours at room temperature')+'. The total is cumulative — '+Math.round(t)+' min so far counting earlier stretches out of the fridge. Reheating does not make food safe once it is past the limit, because some bacteria leave heat-stable toxins.';}
+soCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

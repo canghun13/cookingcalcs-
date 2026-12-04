@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Steak – Times by Thickness and Doneness",
   "description": "Exact steak cook times by thickness, doneness level, and method — pan-sear, oven, and grill. Includes internal temperature guide for rare through well-done.",
   "datePublished": "2026-06-18",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -167,6 +167,23 @@
       </figure>
       <p>The USDA recommends 145°F (63°C) as the safe minimum for beef steaks. Medium-rare is below this guideline — cook to your own preference with that in mind.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Steak Time Calculator</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="stT">Thickness</label>
+            <select id="stT" onchange="stCalc()"><option value="0">¾ inch</option><option value="1" selected>1 inch</option><option value="2">1¼ inch</option><option value="3">1½ inch</option></select></div>
+          <div class="form-group"><label for="stD">Doneness</label>
+            <select id="stD" onchange="stCalc()"><option value="0">Rare</option><option value="1" selected>Medium-rare</option><option value="2">Medium</option><option value="3">Well-done</option></select></div>
+          <div class="form-group"><label for="stM">Method</label>
+            <select id="stM" onchange="stCalc()"><option value="pan" selected>Pan-seared</option><option value="grill">Grill, high heat</option><option value="af">Air fryer</option></select></div>
+        </div>
+        <div class="cv-res">
+          <div style="grid-column:span 2"><strong id="stTime"></strong>cook time</div>
+          <div><strong id="stPull"></strong>take it off at</div>
+          <div><strong id="stRest"></strong>rest</div>
+        </div>
+        <p class="cv-note" id="stNote"></p>
+      </div>
       <h2>Pan-Seared Steak Cook Times</h2>
       <p>Pan-searing in a cast iron or stainless steel skillet over high heat gives the best crust. Get the pan very hot before adding the steak. Use high smoke-point oil (vegetable, avocado, or canola — not olive oil). Times below are per side.</p>
       <table class="ref-table">
@@ -276,6 +293,18 @@
     </div>
   </article>
 </main>
+<script>
+var STD={pan:[['1–2 min per side','2–3 min per side','3–4 min per side','4–5 min per side'],['2–3 min per side','3–4 min per side','4–5 min per side','5–6 min per side'],['3–4 min per side','4–5 min per side','5–6 min per side','6–7 min per side, then finish in the oven'],[null,null,null,null]],
+grill:[['4–5 min total','5–6 min total','6–8 min total','8–10 min total'],['5–6 min total','6–8 min total','8–10 min total','10–12 min total'],['7–8 min total','8–10 min total','10–12 min total','12–14 min total'],['8–10 min total','10–12 min total','12–14 min total','14–18 min total']],
+af:[['4–5 min total','5–6 min total','6–7 min total','8–9 min total'],['5–6 min total','6–7 min total','8–9 min total','10–11 min total'],['7–8 min total','8–9 min total','9–11 min total','11–13 min total'],[null,null,null,null]]};
+var STP=['120°F (49°C)','125°F (52°C)','135°F (57°C)','155°F (68°C)'],STF=['125°F','130–135°F','140–145°F','160°F+'],STR=['3–5 min','5–8 min','5–8 min','5–8 min'];
+function stCalc(){var t=+document.getElementById('stT').value,d=+document.getElementById('stD').value,m=document.getElementById('stM').value,v=STD[m][t][d],N=document.getElementById('stNote');
+document.getElementById('stPull').textContent=STP[d];document.getElementById('stRest').textContent=STR[t];
+if(v){document.getElementById('stTime').textContent=v;N.textContent='From the tables on this page. Flip once halfway for grill and air fryer times. It rises to about '+STF[d]+' while resting.'+(d<2?' Rare and medium-rare are below the USDA minimum of 145°F plus a 3-minute rest.':'');}
+else if(m=='pan'){document.getElementById('stTime').textContent='Sear 2–3 min per side, then 400°F oven 6–10 min';N.textContent='At 1½ inches a pan alone browns the outside before the center is done, so sear and finish in the oven. Check the temperature early.';}
+else{document.getElementById('stTime').textContent='not listed';N.textContent='The air fryer table on this page stops at 1¼ inch. For thicker steaks use the grill or pan-and-oven times.';}}
+stCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Brisket – Times by Weight and Oven Temperature",
   "description": "Exact brisket cook times by weight and oven temperature, why brisket needs a much higher internal temp than other beef, and how to tell when it's actually done.",
   "datePublished": "2026-07-27",
-  "dateModified": "2026-11-30",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -149,6 +149,24 @@
       </figure>
       <p>These ranges assume roughly 1 to 1¼ hours per pound at 275°F, or about 1½ hours per pound at the slower 250°F. A large brisket (10 lb+) is easier to manage cut into two smaller pieces and cooked as if each were its own roast — it's genuinely hard to cook a whole one evenly. Keep the oven no higher than about 325°F; going hotter to save time risks burning the exterior before the interior's connective tissue has broken down.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Brisket Timing Planner</h3>
+        <div class="cv-grid">
+          <div class="form-group"><label for="bkR">Weight</label>
+            <select id="bkR" onchange="bkCalc()"><option value="0">3–4 lb</option><option value="1" selected>5–6 lb</option><option value="2">7–8 lb</option><option value="3">10–12 lb</option></select></div>
+          <div class="form-group"><label for="bkC">Oven</label>
+            <select id="bkC" onchange="bkCalc()"><option value="0">250°F</option><option value="1" selected>275°F</option><option value="2">300°F</option></select></div>
+          <div class="form-group"><label for="bkD">Eat at</label>
+            <input type="time" id="bkD" value="18:00" oninput="bkCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="bkT"></strong>cook time</div>
+          <div><strong id="bkP"></strong>done at</div>
+          <div><strong id="bkI"></strong>into the oven by</div>
+          <div><strong id="bkK"></strong>rest</div>
+        </div>
+        <p class="cv-note">Times from the table above. The stall at 160–170°F can add 1–2 hours or more, so "into the oven by" uses the long end of the range plus a 30-minute rest — a wrapped brisket holds its heat well if it finishes early.</p>
+      </div>
       <h2>Why Brisket Needs a Much Higher Internal Temperature</h2>
       <p>Most beef roasts are done well before 200°F — a medium-rare roast is pulled around 130-135°F. Brisket is different because it's loaded with collagen, a tough connective protein that doesn't break down until it spends significant time above roughly 195°F. Below that point, brisket is technically safe to eat (the USDA minimum for whole-muscle beef is 145°F) but will be noticeably chewy, since the collagen is still intact. The extended time at high internal temperature is what converts that collagen into gelatin, which is what makes finished brisket tender and moist instead of tough.</p>
       <table class="ref-table">
@@ -200,6 +218,17 @@
     </div>
   </article>
 </main>
+<script>
+var bkCELLS=[[[270, 360], [180, 240], [150, 210]], [[450, 540], [300, 360], [240, 300]], [[630, 720], [420, 480], [330, 420]], [[900, 1080], [600, 720], [480, 600]]],bkPULL="195–205°F, fork-tender";
+function bkH(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+' hr'+(r?' '+r+' min':'')):r+' min';}
+function bkCalc(){var r=+document.getElementById('bkR').value,c=+document.getElementById('bkC').value,v=bkCELLS[r][c];
+var x=document.getElementById('bkX');document.getElementById('bkP').textContent=x?bkPULL[+x.value]:bkPULL;document.getElementById('bkK').textContent='15–30 min';
+if(!v){document.getElementById('bkT').textContent='not listed';document.getElementById('bkI').textContent='–';return;}
+document.getElementById('bkT').textContent=v[0]==v[1]?bkH(v[0]):(v[1]<60?v[0]+'–'+v[1]+' min':bkH(v[0])+' – '+bkH(v[1]));
+var t=(document.getElementById('bkD').value||'18:00').split(':'),s=(+t[0])*60+(+t[1])-v[1]-30;s=((s%1440)+1440)%1440;var hh=Math.floor(s/60),mm=s%60;
+document.getElementById('bkI').textContent=(hh%12||12)+':'+(mm<10?'0':'')+mm+(hh<12?' am':' pm');}
+bkCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

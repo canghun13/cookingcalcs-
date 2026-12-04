@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Ribs – Times by Rib Type and Oven Temperature",
   "description": "Cook times for baby back, spare, St. Louis, and country-style ribs by oven temperature, why ribs need 190-203°F internal, and how to tell doneness without a thermometer.",
   "datePublished": "2026-07-27",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -158,6 +158,26 @@
       </figure>
       <p>Times assume the ribs are wrapped in foil for most of the cook. Add 20-30 minutes uncovered at the end if you're saucing and want caramelized edges. Going above 300°F doesn't reliably save time — it dries the exterior before the interior collagen has had a chance to break down, which is the same trap as rushing a <a href="/blog/how-long-to-cook-brisket.html">brisket</a>.</p>
 
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Rib Timing Planner</h3>
+        <div class="cv-grid cv4">
+          <div class="form-group"><label for="rbR">Ribs</label>
+            <select id="rbR" onchange="rbCalc()"><option value="0">Baby back</option><option value="1" selected>St. Louis cut</option><option value="2">Spare ribs</option><option value="3">Country-style (boneless)</option><option value="4">Beef back ribs</option></select></div>
+          <div class="form-group"><label for="rbC">Oven</label>
+            <select id="rbC" onchange="rbCalc()"><option value="0">250°F</option><option value="1" selected>275°F</option><option value="2">300°F</option></select></div>
+          <div class="form-group"><label for="rbX">Texture</label>
+            <select id="rbX" onchange="rbCalc()"><option value="0" selected>Fall-off-the-bone</option><option value="1">Tender with some bite</option></select></div>
+          <div class="form-group"><label for="rbD">Eat at</label>
+            <input type="time" id="rbD" value="18:00" oninput="rbCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div><strong id="rbT"></strong>cook time</div>
+          <div><strong id="rbP"></strong>done at</div>
+          <div><strong id="rbI"></strong>into the oven by</div>
+          <div><strong id="rbK"></strong>rest</div>
+        </div>
+        <p class="cv-note">Times from the table above. "Into the oven by" uses the long end of the range; ribs are ready by tenderness — the bend test or a probe sliding in with little resistance — not the clock.</p>
+      </div>
       <h2>Why Ribs Need 190-203°F, Not 145°F</h2>
       <p>Pork is safe at 145°F, and ribs are no exception — but ribs pulled at 145°F are tough and chewy. That's because ribs are loaded with collagen, the connective protein that only converts to soft gelatin after sustained time above roughly 190°F. The extra 45-60 degrees isn't about safety at all; it's the entire difference between ribs that fight you and ribs that pull cleanly off the bone.</p>
       <table class="ref-table">
@@ -213,6 +233,17 @@
     </div>
   </article>
 </main>
+<script>
+var rbCELLS=[[[180, 210], [150, 180], [120, 150]], [[210, 240], [180, 210], [150, 180]], [[240, 270], [180, 210], [165, 195]], [[150, 180], [120, 150], [90, 120]], [[210, 240], [180, 210], [150, 180]]],rbPULL=["200–203°F", "190–195°F"];
+function rbH(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+' hr'+(r?' '+r+' min':'')):r+' min';}
+function rbCalc(){var r=+document.getElementById('rbR').value,c=+document.getElementById('rbC').value,v=rbCELLS[r][c];
+var x=document.getElementById('rbX');document.getElementById('rbP').textContent=x?rbPULL[+x.value]:rbPULL;document.getElementById('rbK').textContent='a few min';
+if(!v){document.getElementById('rbT').textContent='not listed';document.getElementById('rbI').textContent='–';return;}
+document.getElementById('rbT').textContent=v[0]==v[1]?rbH(v[0]):(v[1]<60?v[0]+'–'+v[1]+' min':rbH(v[0])+' – '+rbH(v[1]));
+var t=(document.getElementById('rbD').value||'18:00').split(':'),s=(+t[0])*60+(+t[1])-v[1]-5;s=((s%1440)+1440)%1440;var hh=Math.floor(s/60),mm=s%60;
+document.getElementById('rbI').textContent=(hh%12||12)+':'+(mm<10?'0':'')+mm+(hh<12?' am':' pm');}
+rbCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

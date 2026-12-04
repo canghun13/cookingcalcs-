@@ -12,14 +12,14 @@
   <meta property="og:title" content="Egg Weight and Volume Converter: Grams, ml, Tbsp, Oz">
   <meta property="og:description" content="Convert eggs to grams, ml, tablespoons or ounces, or a weight of liquid egg back to a number of eggs. Whole, white or yolk, any size.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/egg-weight-converter.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-egg-weight-converter.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Egg Weight and Volume Converter: Grams, ml, Tbsp, Oz — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Egg Weight and Volume Converter: Grams, ml, Tbsp, Oz">
   <meta name="twitter:description" content="Convert eggs to grams, ml, tablespoons or ounces, or a weight of liquid egg back to a number of eggs. Whole, white or yolk, any size.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-egg-weight-converter.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -311,7 +311,7 @@ function round(val) {
 
 function convertFrom(source) {
   const val = parseFloat(document.getElementById(source).value);
-  if (isNaN(val) || val < 0) { clearAll(); return; }
+  if (isNaN(val) || val < 0) { clearAll(source); return; }
   const grams = val * rates[source];
   for (const unit in rates) {
     if (unit !== source) {
@@ -333,8 +333,8 @@ function onSelectChange() {
   }
 }
 
-function clearAll() {
-  ['eggs','grams','ounces','ml','tbsp'].forEach(id => document.getElementById(id).value = '');
+function clearAll(except) {
+  ['eggs','grams','ounces','ml','tbsp'].forEach(id => { if (id !== except) document.getElementById(id).value = ''; });
 }
 </script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->

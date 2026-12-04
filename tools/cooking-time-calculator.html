@@ -12,14 +12,14 @@
   <meta property="og:title" content="Cooking Time Calculator — Meat, Ham &amp; Gammon by Weight">
   <meta property="og:description" content="Cooking times by weight and cut for chicken, beef, pork loin, ham, gammon, lamb, turkey and fish, with the oven temperature and safe internal temp for each.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/cooking-time-calculator.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-cooking-time-calculator.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Cooking Time Calculator — Meat, Ham &amp; Gammon by Weight — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cooking Time Calculator — Meat, Ham &amp; Gammon by Weight">
   <meta name="twitter:description" content="Cooking times by weight and cut for chicken, beef, pork loin, ham, gammon, lamb, turkey and fish, with the oven temperature and safe internal temp for each.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-cooking-time-calculator.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -218,6 +218,7 @@
 
       <button class="btn-primary" onclick="calculate()" style="width:100%;">Calculate Time →</button>
 
+      <p id="weightErr" role="alert" style="display:none; margin-top:1rem; color:#b91c1c; font-weight:600;"></p>
       <div id="result" class="pdf-print-area" style="display:none; margin-top:1.5rem;">
         <div class="result-box">
           <div class="result-num" id="timeResult"></div>
@@ -402,11 +403,20 @@ function updateCuts() {
 }
 
 function calculate() {
-  const weightInput = parseFloat(document.getElementById('weight').value);
+  const rawW = document.getElementById('weight').value.trim();
+  const weightInput = Number(rawW);
   const unit = document.getElementById('weightUnit').value;
   const cutSel = document.getElementById('cut');
   const cutVal = cutSel.value;
-  if (!cutVal || !weightInput) return;
+  const errEl = document.getElementById('weightErr');
+  if (rawW === '' || !isFinite(weightInput) || weightInput <= 0) {
+    document.getElementById('result').style.display = 'none';
+    errEl.textContent = rawW === '' ? '' : 'Enter a weight greater than 0.';
+    errEl.style.display = rawW === '' ? 'none' : 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  if (!cutVal) return;
 
   const meatKey = document.getElementById('meat').value;
   const cut = data[meatKey].cuts[parseInt(cutVal, 10)];

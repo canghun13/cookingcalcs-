@@ -1,0 +1,13 @@
+# GitHub Pages(Jekyll) 빌드 설정.
+# 사이트 HTML에는 front matter가 없으므로 Jekyll은 모든 파일을 그대로 복사만 한다.
+# 아래 파일들은 작업용 내부 파일이라 배포 사이트에서 제외한다(저장소에는 남음).
+exclude:
+  - handover.md
+  - README.md
+  - build-static.js
+  - notify-indexnow.js
+  - _config.yml
+# 기본 플러그인이 README 등을 페이지로 바꾸지 않도록 명시적으로 끈다.
+plugins: []
+readme_index:
+  enabled: false

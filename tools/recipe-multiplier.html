@@ -12,14 +12,14 @@
   <meta property="og:title" content="Recipe Multiplier Calculator – CookingCalcs">
   <meta property="og:description" content="Scale any recipe up or down. Enter your original servings and target servings, then adjust every ingredient automatically.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/recipe-multiplier.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-recipe-multiplier.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Recipe Multiplier Calculator — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Recipe Multiplier Calculator – CookingCalcs">
   <meta name="twitter:description" content="Scale any recipe up or down. Enter your original servings and target servings, then adjust every ingredient automatically.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-recipe-multiplier.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -179,6 +179,7 @@
       <button onclick="addRow()" style="background:none; border:2px dashed var(--border); border-radius:10px; padding:0.6rem 1rem; font-size:0.875rem; color:var(--mid); cursor:pointer; width:100%; margin-top:0.5rem; transition:border-color 0.2s, color 0.2s;" onmouseover="this.style.borderColor='var(--tomato)';this.style.color='var(--tomato)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--mid)'">+ Add ingredient</button>
     </div>
 
+    <p id="calcErr" role="alert" style="display:none; margin-top:1rem; color:#b91c1c; font-weight:600;"></p>
     <div id="resultSection" class="pdf-print-area" style="display:none;">
       <div class="tool-box">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -264,7 +265,7 @@ function addRow(name='', amount='', unit='cup') {
   div.className = 'ingredient-row';
   div.id = 'row-' + id;
   div.innerHTML = `
-    <input type="text" placeholder="Ingredient name" value="${name}" oninput="calculate()">
+    <input type="text" placeholder="Ingredient name" value="${escHtml(name)}" oninput="calculate()">
     <input type="number" placeholder="Amount" value="${amount}" min="0" step="0.25" oninput="calculate()">
     <select onchange="calculate()">${units.map(u => `<option value="${u}" ${u===unit?'selected':''}>${u}</option>`).join('')}</select>
     <button class="remove-btn" onclick="removeRow(${id})">✕</button>
@@ -290,26 +291,47 @@ function fractionStr(n) {
   return Math.round(n * 100) / 100;
 }
 
+function escHtml(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function showErr(msg) {
+  const e = document.getElementById('calcErr');
+  e.textContent = msg || '';
+  e.style.display = msg ? 'block' : 'none';
+  if (msg) document.getElementById('resultSection').style.display = 'none';
+}
+
+function posNum(id) {
+  const raw = document.getElementById(id).value.trim();
+  const n = Number(raw);
+  return (raw === '' || !isFinite(n) || n <= 0) ? null : n;
+}
+
 function calculate() {
-  const orig = parseFloat(document.getElementById('origServ').value) || 1;
-  const targ = parseFloat(document.getElementById('targServ').value) || 1;
+  const orig = posNum('origServ');
+  const targ = posNum('targServ');
+  if (orig === null || targ === null) { showErr('Servings must be greater than 0.'); return; }
   const mult = targ / orig;
 
   const rows = document.querySelectorAll('.ingredient-row');
-  if (rows.length === 0) { document.getElementById('resultSection').style.display = 'none'; return; }
+  if (rows.length === 0) { showErr(''); document.getElementById('resultSection').style.display = 'none'; return; }
 
   let html = '';
   let hasData = false;
+  let bad = false;
   rows.forEach(row => {
     const name = row.querySelector('input[type=text]').value;
-    const amt = parseFloat(row.querySelector('input[type=number]').value);
+    const raw = row.querySelector('input[type=number]').value.trim();
     const unit = row.querySelector('select').value;
-    if (!amt) return;
+    if (raw === '') return;
+    const amt = Number(raw);
+    if (!isFinite(amt) || amt <= 0) { bad = true; return; }
     hasData = true;
     const scaled = fractionStr(amt * mult);
-    html += `<div class="result-row"><div>${name || 'Ingredient'}</div><div class="result-amt">${scaled}</div><div class="result-unit">${unit}</div><div></div></div>`;
+    html += `<div class="result-row"><div>${escHtml(name || 'Ingredient')}</div><div class="result-amt">${scaled}</div><div class="result-unit">${unit}</div><div></div></div>`;
   });
 
+  if (bad) { showErr('Ingredient amounts must be greater than 0.'); return; }
+  showErr('');
   if (!hasData) { document.getElementById('resultSection').style.display = 'none'; return; }
 
   document.getElementById('resultList').innerHTML = html;

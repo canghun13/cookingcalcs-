@@ -12,14 +12,14 @@
   <meta property="og:title" content="High Altitude Cooking Calculator — 203°F Boil at 5,000 ft">
   <meta property="og:description" content="Enter your elevation for the boiling point, how much longer boiled food takes, pressure cooker and frying changes, and what stays the same.">
   <meta property="og:url" content="https://cookingcalcs.com/blog/altitude-cooking-calculator.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/blog-altitude-cooking-calculator.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="High Altitude Cooking Calculator — 203°F Boil at 5,000 ft — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="High Altitude Cooking Calculator — 203°F Boil at 5,000 ft">
   <meta name="twitter:description" content="Enter your elevation for the boiling point, how much longer boiled food takes, pressure cooker and frying changes, and what stays the same.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/blog-altitude-cooking-calculator.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -290,15 +290,18 @@
 
     var ft = (unit === 'm') ? val * 3.28084 : val;
 
-    // 끓는점: 1000ft당 약 1.9°F 하강
-    var boilF = 212 - (ft / 1000) * 1.9;
+    // 끓는점·추가 시간은 같은 페이지 표의 값을 선형 보간 (표와 계산기가 항상 일치)
+    var PTS = [[0,212,0],[1000,210,0],[2000,208,5],[3000,206,8],[4000,204,10],[5000,203,13],[6000,201,15],[7000,199,18],[8000,197,20],[10000,193,25]];
+    var boilF, addPct, k;
+    if (ft >= 10000) { boilF = 193 - ((ft - 10000) / 1000) * 1.9; addPct = 25; }
+    else {
+      for (k = 0; k < PTS.length - 1; k++) { if (ft >= PTS[k][0] && ft <= PTS[k+1][0]) break; }
+      var a = PTS[k], b = PTS[k+1], t = (ft - a[0]) / (b[0] - a[0]);
+      boilF = a[1] + (b[1] - a[1]) * t; addPct = a[2] + (b[2] - a[2]) * t;
+    }
     var boilC = (boilF - 32) * 5 / 9;
     document.getElementById('resBoil').textContent = Math.round(boilF) + '°F / ' + Math.round(boilC) + '°C';
-
-    // 습열 조리 추가 시간: 2000ft 미만은 무시, 이후 완만히 증가해 10000ft에서 25%
-    var addPct = 0;
-    if (ft > 1000) addPct = Math.min(25, ((ft - 1000) / 9000) * 25);
-    document.getElementById('resTime').textContent = (addPct < 1) ? 'Negligible' : '+' + Math.round(addPct) + '%';
+    document.getElementById('resTime').textContent = (addPct < 1) ? 'Negligible' : '+' + Math.round(addPct) + '%' + (ft > 10000 ? ' or more' : '');
 
     // 압력조리: 2000ft 초과분에 대해 1000ft당 5%
     var pcPct = ft > 2000 ? ((ft - 2000) / 1000) * 5 : 0;

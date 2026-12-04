@@ -12,14 +12,14 @@
   <meta property="og:title" content="Meal Timeline Planner — What Time to Start Each Dish">
   <meta property="og:description" content="Enter serving time and each dish&#x27;s prep, cook and rest times. Get a backwards schedule with start times and oven-clash warnings.">
   <meta property="og:url" content="https://cookingcalcs.com/blog/meal-timeline-planner.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/blog-meal-timeline-planner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Meal Timeline Planner — What Time to Start Each Dish — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Meal Timeline Planner — What Time to Start Each Dish">
   <meta name="twitter:description" content="Enter serving time and each dish&#x27;s prep, cook and rest times. Get a backwards schedule with start times and oven-clash warnings.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/blog-meal-timeline-planner.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -243,7 +243,7 @@
     var d = document.createElement('div');
     d.className = 'mt-row';
     d.innerHTML =
-      '<div class="form-group" style="margin:0;"><label for="nm' + i + '">Dish</label><input type="text" id="nm' + i + '" value="' + (name || '') + '" placeholder="Roast chicken" oninput="calc()"></div>' +
+      '<div class="form-group" style="margin:0;"><label for="nm' + i + '">Dish</label><input type="text" id="nm' + i + '" value="' + String(name || '').replace(/"/g, '&quot;') + '" placeholder="Roast chicken" oninput="calc()"></div>' +
       '<div class="form-group" style="margin:0;"><label for="pp' + i + '">Prep (min)</label><input type="number" id="pp' + i + '" min="0" value="' + (prep === undefined ? '' : prep) + '" placeholder="15" oninput="calc()"></div>' +
       '<div class="form-group" style="margin:0;"><label for="ck' + i + '">Cook (min)</label><input type="number" id="ck' + i + '" min="0" value="' + (cook === undefined ? '' : cook) + '" placeholder="80" oninput="calc()"></div>' +
       '<div class="form-group" style="margin:0;"><label for="rs' + i + '">Rest (min)</label><input type="number" id="rs' + i + '" min="0" value="' + (rest === undefined ? '' : rest) + '" placeholder="20" oninput="calc()"></div>' +
@@ -300,11 +300,25 @@
         }
       }
     }
-    // 레스팅 창 안내
+    // 레스팅 창 안내 — 다른 오븐 요리가 그 시간에 오븐을 쓰고 있는지 교차 확인
     var rested = dishes.filter(function (d) { return d.rest >= 15 && d.tp !== null; });
     if (rested.length) {
       var r = rested[0];
-      warns.push('<strong>' + r.nm + '</strong> leaves the oven at ' + fmt(r.outAt) + ' and rests until ' + fmt(serve) + ' — that is a free ' + r.rest + '-minute oven window for sides or reheating.');
+      var busy = ov.filter(function (d) { return d !== r && d.inAt < serve && d.outAt > r.outAt; })
+                   .map(function (d) { return [Math.max(d.inAt, r.outAt), Math.min(d.outAt, serve), d]; })
+                   .sort(function (p, q) { return p[0] - q[0]; });
+      var free = [], cur = r.outAt;
+      busy.forEach(function (iv) { if (iv[0] > cur) free.push([cur, iv[0]]); cur = Math.max(cur, iv[1]); });
+      if (serve > cur) free.push([cur, serve]);
+      free = free.filter(function (iv) { return iv[1] - iv[0] >= 10; });
+      var users = busy.map(function (iv) { return '<strong>' + iv[2].nm + '</strong> (in until ' + fmt(iv[2].outAt) + ')'; }).join(', ');
+      if (!busy.length) {
+        warns.push('<strong>' + r.nm + '</strong> leaves the oven at ' + fmt(r.outAt) + ' and rests until ' + fmt(serve) + ' — the oven is empty for those ' + r.rest + ' minutes, free for sides or reheating.');
+      } else if (free.length) {
+        warns.push('<strong>' + r.nm + '</strong> rests from ' + fmt(r.outAt) + ' to ' + fmt(serve) + '. ' + users + ' is still using the oven for part of that, so it is free only ' + free.map(function (iv) { return fmt(iv[0]) + '–' + fmt(iv[1]); }).join(' and ') + '.');
+      } else {
+        warns.push('<strong>' + r.nm + '</strong> rests from ' + fmt(r.outAt) + ' to ' + fmt(serve) + ', but the oven is not free then: ' + users + '. If that dish needs a hotter oven, this is the moment to turn it up.');
+      }
     }
     document.getElementById('warnings').innerHTML = warns.map(function (w) { return '<div class="warnbox">' + w + '</div>'; }).join('');
 

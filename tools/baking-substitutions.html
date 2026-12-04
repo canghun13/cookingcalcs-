@@ -12,14 +12,14 @@
   <meta property="og:title" content="Baking Substitutions Calculator – CookingCalcs">
   <meta property="og:description" content="Find exact substitutes for butter, eggs, milk, buttermilk, baking powder, and more. Enter your amount and get the right substitution instantly.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/baking-substitutions.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-baking-substitutions.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Baking Substitutions Calculator — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Baking Substitutions Calculator – CookingCalcs">
   <meta name="twitter:description" content="Find exact substitutes for butter, eggs, milk, buttermilk, baking powder, and more. Enter your amount and get the right substitution instantly.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-baking-substitutions.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -299,8 +299,8 @@ const SUBS = {
     label: "Buttermilk",
     unit: "cups",
     subs: [
-      { name: "Milk + lemon juice", ratio: 1, note: "Add 1 tbsp lemon juice per cup of milk. Stir and let sit 5 minutes until slightly curdled. Works in all recipes." },
-      { name: "Milk + white vinegar", ratio: 1, note: "Add 1 tbsp white vinegar per cup of milk. Same as lemon juice method — use whichever you have." },
+      { name: "Milk + lemon juice", ratio: 1, display: function(q){ return combo([[q,"cups","milk"],[q,"tbsp","lemon juice"]]); }, note: "Add 1 tbsp lemon juice per cup of milk. Stir and let sit 5 minutes until slightly curdled. Works in all recipes." },
+      { name: "Milk + white vinegar", ratio: 1, display: function(q){ return combo([[q,"cups","milk"],[q,"tbsp","white vinegar"]]); }, note: "Add 1 tbsp white vinegar per cup of milk. Same as lemon juice method — use whichever you have." },
       { name: "Plain Greek yogurt (thinned)", ratio: 1, note: "Thin full-fat Greek yogurt with a splash of milk to reach a pourable consistency. Best texture match." }
     ]
   },
@@ -308,7 +308,7 @@ const SUBS = {
     label: "Heavy cream",
     unit: "cups",
     subs: [
-      { name: "Whole milk + butter", ratio: 1, note: "Mix ¾ cup whole milk + ¼ cup melted butter per cup needed. Works in sauces and baking — cannot be whipped." },
+      { name: "Whole milk + butter", ratio: 1, display: function(q){ return combo([[q*0.75,"cups","whole milk"],[q*0.25,"cups","melted butter"]]); }, note: "Mix ¾ cup whole milk + ¼ cup melted butter per cup needed. Works in sauces and baking — cannot be whipped." },
       { name: "Full-fat coconut cream", ratio: 1, note: "1:1 substitute. Adds coconut flavor. Can be whipped when cold. Great for dairy-free recipes." },
       { name: "Half-and-half", ratio: 1, note: "Lower fat, thinner result. Works in soups and sauces. Cannot be whipped." }
     ]
@@ -326,7 +326,7 @@ const SUBS = {
     label: "Whole egg",
     unit: "eggs",
     subs: [
-      { name: "Flax egg", ratio: 1, note: "Mix 1 tbsp ground flaxseed + 3 tbsp water per egg. Let sit 5 minutes. Best for binding in cookies and dense cakes." },
+      { name: "Flax egg", ratio: 1, display: function(q){ return combo([[q,"tbsp","ground flaxseed"],[q*3,"tbsp","water"]]); }, note: "Mix 1 tbsp ground flaxseed + 3 tbsp water per egg. Let sit 5 minutes. Best for binding in cookies and dense cakes." },
       { name: "Unsweetened applesauce", ratio: 0.25, note: "¼ cup per egg. Best in muffins, quick breads, and spiced cakes. Adds moisture and light sweetness.", unitOverride: "cups" },
       { name: "Aquafaba", ratio: 3, note: "3 tbsp of liquid from canned chickpeas per egg. Best for lift and binding in cakes and cookies.", unitOverride: "tbsp" },
       { name: "Silken tofu (blended)", ratio: 0.25, note: "¼ cup blended smooth per egg. Best for dense baked goods — brownies, moist cakes.", unitOverride: "cups" }
@@ -337,7 +337,7 @@ const SUBS = {
     unit: "whites",
     subs: [
       { name: "Aquafaba", ratio: 3, note: "3 tbsp liquid from canned chickpeas per egg white. Can be whipped to stiff peaks. Best egg white substitute.", unitOverride: "tbsp" },
-      { name: "Agar powder + water", ratio: 1, note: "1 tbsp agar powder dissolved in 1 tbsp water per white. Good for structure, cannot be whipped.", unitOverride: "tbsp (agar)" }
+      { name: "Agar powder + water", ratio: 1, display: function(q){ return combo([[q,"tbsp","agar powder"],[q,"tbsp","water"]]); }, note: "1 tbsp agar powder dissolved in 1 tbsp water per white. Good for structure, cannot be whipped.", unitOverride: "tbsp (agar)" }
     ]
   },
   "egg-yolk": {
@@ -352,9 +352,9 @@ const SUBS = {
     label: "Baking powder",
     unit: "tsp",
     subs: [
-      { name: "Baking soda + cream of tartar", ratio: 1, note: "Use ¼ tsp baking soda + ½ tsp cream of tartar per 1 tsp baking powder. Most reliable substitute." },
-      { name: "Baking soda + lemon juice", ratio: 1, note: "Use ¼ tsp baking soda + ½ tsp lemon juice per 1 tsp baking powder. May add slight lemon flavor." },
-      { name: "Self-rising flour (partial)", ratio: 1, note: "Replace 1 cup all-purpose flour with self-rising flour and omit 1½ tsp baking powder + ¼ tsp salt per cup." }
+      { name: "Baking soda + cream of tartar", ratio: 1, display: function(q){ return combo([[q*0.25,"tsp","baking soda"],[q*0.5,"tsp","cream of tartar"]]); }, note: "Use ¼ tsp baking soda + ½ tsp cream of tartar per 1 tsp baking powder. Most reliable substitute." },
+      { name: "Baking soda + lemon juice", ratio: 1, display: function(q){ return combo([[q*0.25,"tsp","baking soda"],[q*0.5,"tsp","lemon juice"]]); }, note: "Use ¼ tsp baking soda + ½ tsp lemon juice per 1 tsp baking powder. May add slight lemon flavor." },
+      { name: "Self-rising flour (partial)", ratio: 1/1.5, unitOverride: "cups", display: function(q){ return formatAmount(q) + " " + plural(q, "cups") + " of self-rising flour in place of the same amount of all-purpose flour"; }, note: "Each cup of self-rising flour already contains about 1½ tsp baking powder and ¼ tsp salt, so swap that much all-purpose flour for self-rising flour and leave out the baking powder and that salt." }
     ]
   },
   "baking-soda": {
@@ -377,22 +377,22 @@ const SUBS = {
     label: "Cake flour",
     unit: "cups",
     subs: [
-      { name: "All-purpose flour + cornstarch", ratio: 1, note: "For each 1 cup cake flour: use ¾ cup + 2 tbsp all-purpose flour + 2 tbsp cornstarch. Sift together before using. Produces a tender crumb similar to cake flour." }
+      { name: "All-purpose flour + cornstarch", ratio: 1, display: function(q){ return combo([[q*0.875,"cups","all-purpose flour"],[q*2,"tbsp","cornstarch"]]); }, note: "For each 1 cup cake flour: use ¾ cup + 2 tbsp all-purpose flour + 2 tbsp cornstarch. Sift together before using. Produces a tender crumb similar to cake flour." }
     ]
   },
   "self-rising-flour": {
     label: "Self-rising flour",
     unit: "cups",
     subs: [
-      { name: "All-purpose flour + baking powder + salt", ratio: 1, note: "Per 1 cup self-rising flour: use 1 cup all-purpose flour + 1½ tsp baking powder + ¼ tsp salt. Whisk together before using." }
+      { name: "All-purpose flour + baking powder + salt", ratio: 1, display: function(q){ return combo([[q,"cups","all-purpose flour"],[q*1.5,"tsp","baking powder"],[q*0.25,"tsp","salt"]]); }, note: "Per 1 cup self-rising flour: use 1 cup all-purpose flour + 1½ tsp baking powder + ¼ tsp salt. Whisk together before using." }
     ]
   },
   "brown-sugar": {
     label: "Brown sugar",
     unit: "cups",
     subs: [
-      { name: "White sugar + molasses (light)", ratio: 1, note: "1 cup white sugar + 1 tbsp molasses = 1 cup light brown sugar. Mix until combined." },
-      { name: "White sugar + molasses (dark)", ratio: 1, note: "1 cup white sugar + 2 tbsp molasses = 1 cup dark brown sugar. Stronger molasses flavor." },
+      { name: "White sugar + molasses (light)", ratio: 1, display: function(q){ return combo([[q,"cups","white sugar"],[q,"tbsp","molasses"]]); }, note: "1 cup white sugar + 1 tbsp molasses = 1 cup light brown sugar. Mix until combined." },
+      { name: "White sugar + molasses (dark)", ratio: 1, display: function(q){ return combo([[q,"cups","white sugar"],[q*2,"tbsp","molasses"]]); }, note: "1 cup white sugar + 2 tbsp molasses = 1 cup dark brown sugar. Stronger molasses flavor." },
       { name: "Coconut sugar", ratio: 1, note: "1:1 substitute by volume. Less sweet, caramel-like flavor, lower glycemic index. Works well in most recipes." }
     ]
   },
@@ -409,7 +409,7 @@ const SUBS = {
     subs: [
       { name: "Vanilla paste", ratio: 1, note: "1:1 substitute. More intense flavor with visible bean specks. Best for custards, ice cream, and anything where appearance matters." },
       { name: "Almond extract", ratio: 0.5, note: "Use ½ tsp almond extract per 1 tsp vanilla. Much stronger flavor — use sparingly. Changes the flavor profile noticeably." },
-      { name: "Bourbon or rum", ratio: 1, note: "1 tbsp per 1 tsp vanilla extract. Adds warm, complex flavor. Alcohol mostly cooks off during baking." }
+      { name: "Bourbon or rum", ratio: 1, unitOverride: "tbsp", note: "1 tbsp per 1 tsp vanilla extract. Adds warm, complex flavor. Alcohol mostly cooks off during baking." }
     ]
   },
   "cornstarch": {
@@ -461,8 +461,8 @@ function updateResult() {
   document.getElementById('amountLabel').textContent = `Amount (${data.unit})`;
   amtGroup.style.display = 'block';
 
-  const amt = parseFloat(document.getElementById('amount').value);
-  if (!amt || amt <= 0) {
+  const amt = Number(document.getElementById('amount').value);
+  if (!isFinite(amt) || amt <= 0) {
     resultDiv.style.display = 'none';
     return;
   }
@@ -470,7 +470,7 @@ function updateResult() {
   const title = document.getElementById('resultTitle');
   const content = document.getElementById('resultContent');
 
-  title.textContent = `Substitutes for ${formatAmount(amt)} ${data.unit} of ${data.label}`;
+  title.textContent = `Substitutes for ${describeAmount(amt, data)}`;
 
   let html = '';
   data.subs.forEach(s => {
@@ -479,7 +479,7 @@ function updateResult() {
     html += `
       <div style="margin-bottom:1.25rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border);">
         <strong style="color:var(--tomato-dark);">${s.name}</strong>
-        <div style="margin-top:0.25rem;">Use <strong>${formatAmount(subAmt)} ${unit}</strong></div>
+        <div style="margin-top:0.25rem;">Use <strong>${s.display ? s.display(subAmt) : formatAmount(subAmt) + ' ' + plural(subAmt, unit)}</strong></div>
         <p style="margin-top:0.4rem; font-size:0.9rem; color:var(--mid);">${s.note}</p>
       </div>`;
   });
@@ -487,14 +487,26 @@ function updateResult() {
   resultDiv.style.display = 'block';
 }
 
+const SINGULAR = { cups: 'cup', eggs: 'egg', whites: 'white', yolks: 'yolk' };
+function combo(parts) { return parts.map(function(p){ return formatAmount(p[0]) + ' ' + plural(p[0], p[1]) + ' ' + p[2]; }).join(' + '); }
+function plural(n, unit) { return (n <= 1 && SINGULAR[unit]) ? SINGULAR[unit] : unit; }
+function describeAmount(amt, data) {
+  const a = formatAmount(amt);
+  if (data.unit === 'eggs' || data.unit === 'whites' || data.unit === 'yolks') {
+    const noun = data.label.toLowerCase();
+    return `${a} ${amt <= 1 ? noun : noun + 's'}`;
+  }
+  return `${a} ${plural(amt, data.unit)} of ${data.label.toLowerCase()}`;
+}
+
 function formatAmount(n) {
   if (n === Math.round(n)) return n.toString();
-  const fracs = [[0.25,'¼'],[0.333,'⅓'],[0.5,'½'],[0.667,'⅔'],[0.75,'¾']];
+  const fracs = [[0.125,'⅛'],[0.25,'¼'],[0.333,'⅓'],[0.375,'⅜'],[0.5,'½'],[0.625,'⅝'],[0.667,'⅔'],[0.75,'¾'],[0.875,'⅞']];
   const whole = Math.floor(n);
   const dec = n - whole;
   let fracStr = '';
   for (const [val, sym] of fracs) {
-    if (Math.abs(dec - val) < 0.05) { fracStr = sym; break; }
+    if (Math.abs(dec - val) < 0.02) { fracStr = sym; break; }
   }
   if (!fracStr) return n.toFixed(2);
   return (whole > 0 ? whole + ' ' : '') + fracStr;

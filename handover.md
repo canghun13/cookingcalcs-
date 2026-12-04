@@ -247,6 +247,23 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
   현재 후보: `tablespoon-to-teaspoon-guide` 182노출 클릭0 7.02위,
   `how-many-grams-in-a-cup-of-oats` 207노출 클릭0 5.18위.
 
+### 2026-12-04 (58차): 외부 QA 결과 반영 — 내부 파일 비공개, 계산기 버그 9건, UX/SEO
+
+- **내부 파일 배포 제외**: `.nojekyll` 삭제 + `_config.yml`의 `exclude:`로 handover.md·README.md·build-static.js·notify-indexnow.js를 Pages 배포에서 뺌(저장소엔 남음).
+  이제 Pages가 Jekyll로 빌드됨 — HTML엔 front matter가 없어 그대로 복사됨. **새 파일을 `_`나 `.`로 시작하게 만들면 배포 안 됨**, front matter(`---`)로 시작하는 파일 만들지 말 것.
+  robots.txt에서 해당 Disallow 줄 제거(경로 노출 방지). 저장소가 공개라 GitHub 저장소 화면에선 여전히 보임(비공개 전환은 사용자 결정).
+- **계산기 버그**: meal-cost(사용률 0% 유효, 인분 1 이상 정수 검증), recipe-multiplier(인분·양 0 이하 오류 표시, 이름 HTML 이스케이프),
+  oven-temp(가스마크를 차트 기준으로: 225°F=¼, 250°F=½, 275°F=1…, Gas ½→250°F, 0 이하·범위 밖 오류), baking-substitutions(버번 1 tsp→1 tbsp, 단수/복수, "1 egg white",
+  조합 대체재는 "¼ tsp baking soda + ½ tsp cream of tartar"처럼 실제 재료별 양으로 표시, 셀프라이징은 "⅔ cup self-rising flour in place of AP"),
+  herb(결과를 tbsp+tsp 실제 계량으로, 빈 입력 시 결과 숨김), cooking-time(0 이하 무게 오류), altitude(끓는점·추가시간을 같은 페이지 표 선형 보간 → 5,000 ft +13%),
+  meal-timeline(레스팅 중 빈 오븐 안내를 다른 요리 오븐 점유와 교차 확인), 입력 지우면 결과 초기화: cups-to-grams·liquid·weight·egg-weight·raw-to-cooked·catering(Bing 상위 툴, 로직만 수정·이동 없음).
+- **표 가로 스크롤**: nav.js의 nowrap/minWidth와 style.css `.blog-content th/td {white-space:nowrap}`를 640px 이하에서만 적용. PC 152페이지 중 표 넘침 0, 모바일은 의도대로 스크롤.
+- air-fryer-cooking-times JSON-LD WebApplication+Offer → Article. FAQ "measured per-food time" → "food-specific time".
+- privacy-policy: google.com/settings/ads → https://myadcenter.google.com/ (My Ad Center).
+- 푸터 "All 37 Tools": /tools/ 카드가 실제 37개(TOOLS 배열 그대로)라 일치 — 변경 없음. QA의 47은 다른 기준으로 센 숫자.
+- **페이지별 og:image**: assets/og/p/<경로>.png 156장(1200×630, 장당 ~25KB, 제목+카테고리+아이콘). build-static.js가 파일 있으면 그걸, 없으면 공용 이미지 사용.
+  생성 스크립트는 /home/claude/work/og_gen.py(세션 로컬). 새 페이지 추가 시 og 이미지도 같이 만들 것(없어도 공용 이미지로 폴백).
+
 ### 2026-12-04 (57차): 애드센스 재거절("가치 없는 콘텐츠") 후 — 약한 페이지 13곳에 페이지 전용 도구 추가
 
 > 경위: 12-04 재거절. 사용자: 색인·검색 성과는 애드센스와 무관 → 그 논리 쓰지 말 것. 측정 가능한 결함(얇은 페이지·중복·광고코드·ads.txt·필수 페이지·게시 이력) 전부 이상 없음 확인.

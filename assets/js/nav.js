@@ -497,6 +497,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   // with a left-pinned "scroll to see more" hint on narrow screens ──
   (function () {
     var tables = document.querySelectorAll('main table');
+    var narrowMQ = window.matchMedia('(max-width: 640px)');
     tables.forEach(function (table) {
       if (table.closest('.table-scroll-wrap')) return; // already wrapped
 
@@ -517,12 +518,22 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
       // px (scaled by column count) guarantees comfortable per-column
       // space, so on narrow screens it genuinely overflows and scrolls
       // rather than squeezing padding down to fit.
+      // Only on narrow screens: on a wide screen the table fits, so cells may
+      // wrap normally and no horizontal scroll appears.
       var colCount = table.querySelectorAll('thead th').length || table.rows[0].cells.length;
       table.style.width = '100%';
-      table.style.minWidth = Math.max(colCount * 90, 360) + 'px';
+      var autoCells = [];
       table.querySelectorAll('th, td').forEach(function (cell) {
-        if (!cell.style.whiteSpace) cell.style.whiteSpace = 'nowrap';
+        if (!cell.style.whiteSpace) autoCells.push(cell);
       });
+      function applyNarrow() {
+        var narrow = narrowMQ.matches;
+        table.style.minWidth = narrow ? Math.max(colCount * 90, 360) + 'px' : '';
+        autoCells.forEach(function (cell) { cell.style.whiteSpace = narrow ? 'nowrap' : ''; });
+      }
+      applyNarrow();
+      if (narrowMQ.addEventListener) narrowMQ.addEventListener('change', function () { applyNarrow(); updateHint(); });
+      else if (narrowMQ.addListener) narrowMQ.addListener(function () { applyNarrow(); updateHint(); });
 
       // Default value columns (everything after the first) to center
       // alignment when no alignment was already set inline — bare <td>s

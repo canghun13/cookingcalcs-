@@ -12,14 +12,14 @@
   <meta property="og:title" content="Liquid Converter — 1 Cup = 237 ml = 8 fl oz = 16 Tbsp">
   <meta property="og:description" content="1 cup = 237 ml (240 ml rounded) = 8 fl oz = 16 tablespoons. Convert instantly between milliliters, cups, fluid ounces, tablespoons, and teaspoons.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/liquid-converter.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-liquid-converter.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Liquid Converter — 1 Cup = 237 ml = 8 fl oz = 16 Tbsp — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Liquid Converter — 1 Cup = 237 ml = 8 fl oz = 16 Tbsp">
   <meta name="twitter:description" content="1 cup = 237 ml (240 ml rounded) = 8 fl oz = 16 tablespoons. Convert instantly between milliliters, cups, fluid ounces, tablespoons, and teaspoons.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-liquid-converter.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -268,6 +268,7 @@ function convertFrom(source) {
 
   const val = parseFloat(document.getElementById(source).value);
   if (isNaN(val) || val < 0) {
+    for (const unit in factors) { if (unit !== source) document.getElementById(unit).value = ''; }
     updating = false;
     return;
   }

@@ -12,14 +12,14 @@
   <meta property="og:title" content="Fresh to Dried Herb Converter – CookingCalcs">
   <meta property="og:description" content="Convert fresh herbs to dried (or dried to fresh) for basil, rosemary, thyme, oregano, and 12+ more. Each herb uses its own accurate ratio, not one generic rule.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/herb-converter.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-herb-converter.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Fresh to Dried Herb Converter — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fresh to Dried Herb Converter – CookingCalcs">
   <meta name="twitter:description" content="Convert fresh herbs to dried (or dried to fresh) for basil, rosemary, thyme, oregano, and 12+ more. Each herb uses its own accurate ratio, not one generic rule.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-herb-converter.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -267,33 +267,53 @@
 </main>
 
 <script>
+function measureTsp(tsp) {
+  // Express a teaspoon amount as the spoons you'd actually use, to the nearest ⅛ tsp.
+  const FR = {0:'',0.125:'⅛',0.25:'¼',0.375:'⅜',0.5:'½',0.625:'⅝',0.75:'¾',0.875:'⅞'};
+  let t = Math.round(tsp * 8) / 8;
+  if (t <= 0) return 'a pinch';
+  const parts = [];
+  const tb = Math.floor(t / 3 + 1e-9);
+  if (tb > 0) { parts.push(tb + ' tbsp'); t = Math.round((t - tb * 3) * 8) / 8; }
+  if (t > 0) { const w = Math.floor(t + 1e-9); const f = FR[Math.round((t - w) * 8) / 8] || ''; parts.push((w ? w : '') + f + ' tsp'); }
+  return parts.join(' + ');
+}
+
 function calculate() {
   const direction = document.getElementById('direction').value;
   const ratio = parseFloat(document.getElementById('herb').value);
   const herbName = document.getElementById('herb').options[document.getElementById('herb').selectedIndex].text.replace(/\s*\(.*?\)\s*/g, '');
-  const amount = parseFloat(document.getElementById('amount').value);
+  const raw = document.getElementById('amount').value.trim();
+  const amount = Number(raw);
   const unit = document.getElementById('unit').value;
   const unitLabel = unit === 'tsp' ? 'tsp' : 'tbsp';
 
-  if (isNaN(amount) || amount <= 0) return;
-
-  let resultAmount, resultText;
-  if (direction === 'freshToDried') {
-    resultAmount = Math.round((amount / ratio) * 1000) / 1000;
-    resultText = `${amount} ${unitLabel} fresh ${herbName} = ${resultAmount} ${unitLabel} dried`;
-  } else {
-    resultAmount = Math.round((amount * ratio) * 1000) / 1000;
-    resultText = `${amount} ${unitLabel} dried ${herbName} = ${resultAmount} ${unitLabel} fresh`;
+  if (raw === '' || !isFinite(amount) || amount <= 0) {
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('resultNum').textContent = '';
+    document.getElementById('resultLabel').textContent = '';
+    return;
   }
 
-  document.getElementById('resultNum').textContent = resultAmount + ' ' + unitLabel;
-  document.getElementById('resultLabel').textContent = resultText;
+  const inTsp = amount * (unit === 'tsp' ? 1 : 3);
+  const outTsp = direction === 'freshToDried' ? inTsp / ratio : inTsp * ratio;
+  const measured = measureTsp(outTsp);
+  const from = `${amount} ${unitLabel} ${direction === 'freshToDried' ? 'fresh' : 'dried'} ${herbName}`;
+  const to = direction === 'freshToDried' ? 'dried' : 'fresh';
+
+  document.getElementById('resultNum').textContent = measured;
+  document.getElementById('resultLabel').textContent = `${from} = ${measured} ${to}`;
   document.getElementById('result').style.display = 'block';
 }
 
 document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('amount').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') calculate();
+  });
+  ['amount','direction','herb','unit'].forEach(function(id) {
+    document.getElementById(id).addEventListener(id === 'amount' ? 'input' : 'change', function() {
+      if (document.getElementById('result').style.display === 'block' || id === 'amount') calculate();
+    });
   });
 });
 </script>

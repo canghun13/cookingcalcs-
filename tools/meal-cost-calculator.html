@@ -12,14 +12,14 @@
   <meta property="og:title" content="Meal Cost Calculator: Price Each Ingredient">
   <meta property="og:description" content="List each ingredient, its package price and how much you used — half a $4 bag of pasta is $2 — to get the meal's total cost and cost per serving.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/meal-cost-calculator.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-meal-cost-calculator.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Meal Cost Calculator: Price Each Ingredient — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Meal Cost Calculator: Price Each Ingredient">
   <meta name="twitter:description" content="List each ingredient, its package price and how much you used — half a $4 bag of pasta is $2 — to get the meal's total cost and cost per serving.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-meal-cost-calculator.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -197,6 +197,7 @@
 
       <button onclick="addRow()" style="background:none; border:2px dashed var(--border); border-radius:10px; padding:0.6rem 1rem; font-size:0.875rem; color:var(--mid); cursor:pointer; width:100%; margin-top:0.5rem; transition:border-color 0.2s, color 0.2s;" onmouseover="this.style.borderColor='var(--tomato)';this.style.color='var(--tomato)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--mid)'" class="add-row-btn">+ Add ingredient</button>
 
+      <p id="calcErr" role="alert" style="display:none; margin-top:1rem; color:#b91c1c; font-weight:600;"></p>
       <div id="resultSection" style="display:none; margin-top:1.5rem;">
         <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem;">
           <div class="result-box">
@@ -285,9 +286,9 @@ function addRow(name='', cost='', used='100') {
   div.className = 'cost-row';
   div.id = 'crow-' + id;
   div.innerHTML = `
-    <input aria-label="Ingredient" type="text" placeholder="e.g. Chicken breast" value="${name}" oninput="calculate()">
+    <input aria-label="Ingredient" type="text" placeholder="e.g. Chicken breast" value="${escAttr(name)}" oninput="calculate()">
     <input aria-label="Cost in dollars" type="number" placeholder="0.00" value="${cost}" min="0" step="0.01" oninput="calculate()">
-    <input aria-label="Percent used" type="number" placeholder="100" value="${used}" min="1" max="100" step="1" oninput="calculate()">
+    <input aria-label="Percent used" type="number" placeholder="100" value="${used}" min="0" max="100" step="1" oninput="calculate()">
     <button class="remove-btn" onclick="removeRow(${id})">✕</button>
   `;
   document.getElementById('ingredientList').appendChild(div);
@@ -300,18 +301,41 @@ function removeRow(id) {
   calculate();
 }
 
+function escAttr(t) { return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+function showErr(msg) {
+  const e = document.getElementById('calcErr');
+  e.textContent = msg || '';
+  e.style.display = msg ? 'block' : 'none';
+  if (msg) document.getElementById('resultSection').style.display = 'none';
+}
+
 function calculate() {
-  const servings = parseInt(document.getElementById('servings').value) || 1;
+  const sRaw = document.getElementById('servings').value.trim();
+  const servings = Number(sRaw);
+  if (sRaw === '' || !isFinite(servings) || servings < 1 || Math.floor(servings) !== servings) {
+    showErr('Enter a whole number of servings, 1 or more.');
+    return;
+  }
   const rows = document.querySelectorAll('.cost-row');
   let total = 0;
   let hasData = false;
+  let bad = '';
 
   rows.forEach(row => {
-    const cost = parseFloat(row.querySelectorAll('input')[1].value) || 0;
-    const used = parseFloat(row.querySelectorAll('input')[2].value) || 100;
+    const inputs = row.querySelectorAll('input');
+    const cRaw = inputs[1].value.trim();
+    const uRaw = inputs[2].value.trim();
+    const cost = cRaw === '' ? 0 : Number(cRaw);
+    // An empty "% used" box means the whole package; 0 is a real value and counts as nothing used.
+    const used = uRaw === '' ? 100 : Number(uRaw);
+    if (!isFinite(cost) || cost < 0) { bad = 'Costs can\'t be negative.'; return; }
+    if (!isFinite(used) || used < 0 || used > 100) { bad = '"% used" must be between 0 and 100.'; return; }
     if (cost > 0) { total += cost * (used / 100); hasData = true; }
   });
 
+  if (bad) { showErr(bad); return; }
+  showErr('');
   if (!hasData) { document.getElementById('resultSection').style.display = 'none'; return; }
 
   document.getElementById('totalCost').textContent = '$' + total.toFixed(2);

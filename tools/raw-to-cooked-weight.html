@@ -12,14 +12,14 @@
   <meta property="og:title" content="Raw to Cooked Weight Converter — Chicken -25%, Rice +200%">
   <meta property="og:description" content="Chicken breast loses 25% raw-to-cooked (100g→75g); rice gains 200% (100g→300g). Convert any meat, rice, or pasta weight either direction instantly.">
   <meta property="og:url" content="https://cookingcalcs.com/tools/raw-to-cooked-weight.html">
-  <meta property="og:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta property="og:image" content="https://cookingcalcs.com/assets/og/p/tools-raw-to-cooked-weight.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">
+  <meta property="og:image:alt" content="Raw to Cooked Weight Converter — Chicken -25%, Rice +200% — CookingCalcs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raw to Cooked Weight Converter — Chicken -25%, Rice +200%">
   <meta name="twitter:description" content="Chicken breast loses 25% raw-to-cooked (100g→75g); rice gains 200% (100g→300g). Convert any meat, rice, or pasta weight either direction instantly.">
-  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/cookingcalcs-og.png">
+  <meta name="twitter:image" content="https://cookingcalcs.com/assets/og/p/tools-raw-to-cooked-weight.png">
   <!-- CC:HEAD-META:END -->
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -328,7 +328,7 @@ function convert() {
   const unit = document.getElementById('unit').value;
   const direction = document.getElementById('direction').value;
 
-  if (isNaN(amount) || amount < 0) return;
+  if (isNaN(amount) || amount <= 0) { ['rResult','rLabel','rNote'].forEach(id => document.getElementById(id).textContent = id === 'rResult' ? '–' : ''); return; }
 
   const grams = amount * toGrams[unit];
   const factor = FACTORS[food];

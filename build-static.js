@@ -197,20 +197,25 @@ function injectHeadMeta(rel) {
   const desc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || '';
   const isArticle = /^(blog|guides)\//.test(rel.replace(/\\/g, '/')) && !/index\.html$/.test(rel);
   const t = attr(title.trim()), d = attr(desc);
+  // 페이지별 og 이미지(assets/og/p/<경로>.png)가 있으면 그걸, 없으면 사이트 공용 이미지를 쓴다.
+  const ogSlug = rel.replace(/\\/g, '/').replace(/\.html$/, '').replace(/\//g, '-');
+  const hasOwn = fs.existsSync(path.join(ROOT, 'assets', 'og', 'p', ogSlug + '.png'));
+  const ogImg = hasOwn ? `https://cookingcalcs.com/assets/og/p/${ogSlug}.png` : OG_IMAGE;
+  const ogAlt = hasOwn ? t.replace(/\s*[–|-]\s*CookingCalcs.*$/, '') + ' — CookingCalcs' : 'CookingCalcs — kitchen calculators, charts and guides';
   const block = [OG_START,
     `  <meta property="og:type" content="${isArticle ? 'article' : 'website'}">`,
     '  <meta property="og:site_name" content="CookingCalcs">',
     `  <meta property="og:title" content="${t}">`,
     `  <meta property="og:description" content="${d}">`,
     `  <meta property="og:url" content="${can[1]}">`,
-    `  <meta property="og:image" content="${OG_IMAGE}">`,
+    `  <meta property="og:image" content="${ogImg}">`,
     '  <meta property="og:image:width" content="1200">',
     '  <meta property="og:image:height" content="630">',
-    '  <meta property="og:image:alt" content="CookingCalcs — kitchen calculators, charts and guides">',
+    `  <meta property="og:image:alt" content="${ogAlt}">`,
     '  <meta name="twitter:card" content="summary_large_image">',
     `  <meta name="twitter:title" content="${t}">`,
     `  <meta name="twitter:description" content="${d}">`,
-    `  <meta name="twitter:image" content="${OG_IMAGE}">`,
+    `  <meta name="twitter:image" content="${ogImg}">`,
     '  ' + OG_END].join('\n');
   html = html.replace(can[0], can[0] + '\n  ' + block);
   fs.writeFileSync(abs, html, 'utf8');

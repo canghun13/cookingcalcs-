@@ -205,6 +205,9 @@ const BLOGS = [
   { name: "How Long to Cook Prime Rib", url: "/blog/how-long-to-cook-prime-rib.html", desc: "Prime rib minutes per pound at 225°F, 325°F and 350°F, pull temperatures by doneness, how much per person and a holiday timing calculator.", date: "2026-11-30" },
   { name: "How Long to Cook Pork Loin Roast", url: "/blog/how-long-to-cook-pork-loin.html", desc: "About 20 minutes per pound at 350°F to 145°F. Times for 2–5 lb loins, loin vs tenderloin vs crown roast, portions and a calculator.", date: "2026-11-30" },
   { name: "How Long to Cook a Whole Chicken", url: "/blog/how-long-to-cook-a-whole-chicken.html", desc: "USDA roasting times by weight at 350°F, 425°F hot-oven roasting, Cornish hen and capon times, where to check 165°F, and a calculator.", date: "2026-11-30" },
+  { name: "How Long to Heat a Spiral Ham", url: "/blog/how-long-to-heat-a-spiral-ham.html", desc: "About 10 minutes per pound at 325°F, covered, to 140°F. USDA times for every kind of ham, glazing, servings and a calculator.", date: "2026-12-07" },
+  { name: "How Long to Cook a Turkey Crown", url: "/blog/how-long-to-cook-a-turkey-crown.html", desc: "20 min per kg plus 70 or 90 minutes at 190°C (170°C fan, gas 5). Times for 1.5–5 kg, resting, servings and a Christmas calculator.", date: "2026-12-07" },
+  { name: "How Long to Cook Leg of Lamb", url: "/blog/how-long-to-cook-leg-of-lamb.html", desc: "20–25 min per lb at 325°F to 145°F for a 5–7 lb bone-in leg. Times by weight and per kg, boneless vs bone-in, and a calculator.", date: "2026-12-07" },
 ];
 
 // ── 가이드 목록 (Tools/Blog와 별개 — 여러 툴/블로그를 묶는 종합 허브 페이지) ──

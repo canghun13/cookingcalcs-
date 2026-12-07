@@ -31,7 +31,7 @@
   "headline": "How Long to Cook Gammon & Ham – Weight, Boiling, Roasting, Slow Cooker Times",
   "description": "Gammon and ham cook times by weight, boiling vs roasting vs slow cooker, and why the safe internal temperature differs for raw gammon, fresh ham, and fully cooked ham. UK and US figures side by side.",
   "datePublished": "2026-08-03",
-  "dateModified": "2026-08-03",
+  "dateModified": "2026-12-04",
   "author": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" },
   "publisher": { "@type": "Organization", "name": "CookingCalcs", "url": "https://cookingcalcs.com" }
 }
@@ -125,7 +125,7 @@
       <li class="nav-has-dropdown">
         <button class="nav-link nav-btn" aria-expanded="false">Blog ▾</button>
         <ul class="nav-dropdown">
-          <li><a href="/blog/" class="nav-dropdown-all">All 96 Posts →</a></li>
+          <li><a href="/blog/" class="nav-dropdown-all">All 99 Posts →</a></li>
           <li><a href="/blog/how-to-substitute-egg-sizes.html">How to Substitute Egg Sizes</a></li><li><a href="/blog/how-long-can-food-sit-out.html">How Long Can Food Sit Out?</a></li><li><a href="/blog/average-cost-of-a-home-cooked-meal.html">Average Cost of a Home-Cooked Meal</a></li><li><a href="/blog/how-long-to-cook-steak.html">How Long to Cook Steak</a></li><li><a href="/blog/culinary-math-formulas.html">Culinary Math Formulas</a></li>
         </ul>
       </li>
@@ -165,10 +165,31 @@
           <tr><td>8 lb / 3.6 kg</td><td>180 (3 hrs)</td><td>270 (4 hrs 30 min)</td></tr>
         </tbody>
       </table>
-      <p>These use 20 minutes per pound plus 20 extra for boiling, and 30 minutes per pound plus 30 extra for roasting — a common UK rule of thumb. Some recipes round to 500g instead of 450g (1 lb) as the base unit, shifting the numbers by about 10%; either works, so follow your packet if it gives a figure. A popular combination method boils for half the calculated time, then finishes in a hot oven (220°C/200°C fan) with a glaze for the last 20-30 minutes — moist meat from boiling, a caramelized exterior from the oven.</p>
+      <p>These use 20 minutes per pound plus 20 extra for boiling, and 30 minutes per pound plus 30 extra for roasting — a common UK rule of thumb. Some recipes round to 500g instead of 450g (1 lb) as the base unit, shifting the numbers by about 10%; either works, so follow your packet if it gives a figure. A popular combination is to boil it for the full boiling time above, then score, glaze and give it 20-30 minutes in a hot oven (220°C/200°C fan) — moist meat from boiling, a caramelized outside from the oven.</p>
+
+      <div class="tool-box cv-box">
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:0 0 .75rem;">Gammon Cooking Time Calculator</h3>
+        <div class="cv-grid cv4">
+          <div class="form-group"><label for="gmW">Raw gammon weight</label>
+            <input type="number" id="gmW" min="0" step="0.1" value="2" oninput="gmCalc()"></div>
+          <div class="form-group"><label for="gmU">Unit</label>
+            <select id="gmU" onchange="gmCalc()"><option value="2.20462" selected>kg</option><option value="1">lb</option></select></div>
+          <div class="form-group"><label for="gmM">Method</label>
+            <select id="gmM" onchange="gmCalc()"><option value="boil">Boil</option><option value="roast">Roast, 180°C / 160°C fan</option><option value="glaze" selected>Boil, then glaze in the oven</option><option value="slow">Slow cooker on low, then glaze</option></select></div>
+          <div class="form-group"><label for="gmD">Eat at</label>
+            <input type="time" id="gmD" value="18:00" oninput="gmCalc()"></div>
+        </div>
+        <div class="cv-res">
+          <div style="grid-column:span 2"><strong id="gmT"></strong>total time</div>
+          <div><strong id="gmIn"></strong>start by</div>
+          <div><strong id="gmDone"></strong>done at</div>
+        </div>
+        <p class="cv-note" id="gmNote"></p>
+      </div>
+      <p>Heating a fully cooked US ham rather than cooking raw gammon? The USDA times are different — see <a href="/blog/how-long-to-heat-a-spiral-ham.html">how long to heat a spiral ham</a>, which covers every kind of fully cooked, cook-before-eating and fresh ham. For the rest of the Christmas roasts, there are times for a <a href="/blog/how-long-to-cook-a-turkey-crown.html">turkey crown</a> and a <a href="/blog/how-long-to-cook-leg-of-lamb.html">leg of lamb</a>.</p>
 
       <h2>Slow Cooker Method</h2>
-      <p>On low, plan for roughly 1 to 1.5 hours per pound (2-3 hours per kg), submerged in water or stock with bay leaves, peppercorns, and a halved onion. This is the most forgiving method for timing, since slow cookers hold food safely once done — but it won't glaze itself. Finish with 15-20 minutes in a hot oven (220°C/425°F) after glazing, same as the boil-then-roast method above.</p>
+      <p>On low, plan for roughly 1 to 1.5 hours per pound (2-3 hours per kg), submerged in water or stock with bay leaves, peppercorns, and a halved onion. This is the most forgiving method for timing, since slow cookers hold food safely once done — but it won't glaze itself. Finish with 20-30 minutes in a hot oven (220°C/425°F) after glazing, same as the boil-then-glaze method above.</p>
 
       <h2>Two Different Temperature Targets — Don't Mix Them Up</h2>
       <p>This is the part that trips people up most, because two genuinely different products get called "ham" and searched for the same way:</p>
@@ -226,6 +247,22 @@
     </div>
   </article>
 </main>
+<script>
+function gmH(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+' hr'+(r?' '+r+' min':'')):r+' min';}
+function ccNegGuard(id){var el=document.getElementById(id);if(!el)return false;var v=parseFloat(el.value);if(!(v<0))return false;var box=el.closest('.cv-box')||document;box.querySelectorAll('.cv-res strong').forEach(function(s){s.textContent='–';});var n=box.querySelector('.cv-note');if(n)n.textContent='Enter a number of 0 or more.';return true;}
+function gmCalc(){if(ccNegGuard('gmW'))return;var lb=(parseFloat(document.getElementById('gmW').value)||0)*parseFloat(document.getElementById('gmU').value),m=document.getElementById('gmM').value,N=document.getElementById('gmNote'),lo,hi,txt;
+if(!(lb>0)){['gmT','gmIn','gmDone'].forEach(function(i){document.getElementById(i).textContent='–';});N.textContent='Enter the joint\'s weight.';return;}
+var boil=Math.round(20*lb+20),roast=Math.round(30*lb+30);
+if(m=='boil'){lo=hi=boil;txt='Simmer gently: 20 min per lb (450 g) + 20 min.';}
+else if(m=='roast'){lo=hi=roast;txt='Roast covered at 180°C (160°C fan, gas 4): 30 min per lb + 30 min; uncover and glaze for the last 20–30 minutes.';}
+else if(m=='glaze'){lo=boil+20;hi=boil+30;txt='Boil '+gmH(boil)+' (20 min per lb + 20), then score, glaze and roast at 220°C (200°C fan) for 20–30 minutes.';}
+else{lo=Math.round(60*lb)+20;hi=Math.round(90*lb)+30;txt='Slow cooker on low: '+gmH(Math.round(60*lb))+'–'+gmH(Math.round(90*lb))+' (1–1½ hours per lb), then 20–30 minutes glazing in a 220°C oven.';}
+document.getElementById('gmT').textContent=lo==hi?gmH(lo):gmH(lo)+' – '+gmH(hi);
+var d=(document.getElementById('gmD').value||'18:00').split(':'),s=(+d[0])*60+(+d[1])-hi-20;s=((s%1440)+1440)%1440;var hh=Math.floor(s/60),mm=s%60;
+document.getElementById('gmIn').textContent=(hh%12||12)+':'+(mm<10?'0':'')+mm+(hh<12?' am':' pm');document.getElementById('gmDone').textContent='70–75°C (158–167°F)';
+N.textContent=txt+' '+(Math.round(lb*100)/100)+' lb = '+(Math.round(lb*0.4536*100)/100)+' kg. "Start by" includes a 20-minute rest. For a fully cooked US ham, use the spiral ham times instead.';}
+gmCalc();
+</script>
 <!-- CC:STATIC-CHROME:START (build-static.js 자동 생성 — 직접 수정하지 말 것) -->
   <footer class="site-footer">
     <div class="footer-inner">

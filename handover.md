@@ -1,4 +1,4 @@
-# CookingCalcs 현황 및 인수인계 (2026-12-04 기준)
+# CookingCalcs 현황 및 인수인계 (2026-12-07 기준)
 
 이 문서는 2026-07-24 버전 인수인계 문서를 기반으로, 이후 진행된 모든 작업 내역을 반영해 갱신한 버전입니다. 새 세션에서는 이 문서만 보고 바로 작업 이어가면 됩니다.
 
@@ -246,6 +246,23 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
   잡히면 **"툴은 있는데 질문형 페이지가 없는 쿼리"를 찾아 채우는 패턴**이 검증된다.
   현재 후보: `tablespoon-to-teaspoon-guide` 182노출 클릭0 7.02위,
   `how-many-grams-in-a-cup-of-oats` 207노출 클릭0 5.18위.
+
+### 2026-12-07 (60차): 주간 — 크리스마스 로스트 신규 3 + 개먼 계산기
+
+> 데이터: GSC Performance(~12-05)/Coverage(차트 **12-04까지**), Bing 12-07(누적), GA4 28일(11-09~12-06).
+> Coverage: 발견됨-미색인 **55 그대로**(목록 11-30과 완전히 동일), 크롤링됨-미색인 1(baking 가이드) 그대로. 구글 3개월 클릭 4, 하루 노출 20~37.
+> Bing 124,288/1,248(+2,299/+20). 추수감사 뒤 감소 국면: turkey-breast +11, can-size +6, catering +6, **prime-rib(신규) 87노출·5클릭**, pork-loin(신규) 77·3, cooking-time-calculator +5.
+>   감소: substitute-egg-sizes −14, egg-converter −7, butter −4(노출 −1,430). 쿼트 페이지는 "how many cups in a quart" 계열 노출 +1,000이지만 클릭 0(즉답형).
+> 새 키워드: 개먼/햄 끓이기("how long to boil gammon by weight", "3.2 kg ham before roasting", GSC "gammon cooking calculator" 30노출), 양다리("1.15 kg half leg of lamb"), 무뼈 칠면조 가슴살.
+- **신규 3** (12월 시즌, 중복 없음 확인 — 크라운·스파이럴·양다리 언급 페이지 없었음):
+  `blog/how-long-to-heat-a-spiral-ham.html` — USDA FSIS 햄 시간표 전체(조리된 햄 6종, cook-before-eating, fresh), 140°F/165°F, 호일 10 min/lb, 1인분(뼈 ⅓–½ lb/무뼈 ¼–⅓ lb), 보관일, 계산기(햄 10종 × 무게 → 시간·온도·넣을 시각·인원).
+  `blog/how-long-to-cook-a-turkey-crown.html` — 영국 기준(British Turkey 규칙: 190°C/팬 170/가스 5, 20분/kg + 70분(<4 kg) / +90분(≥4 kg)), 1.5–5 kg 표, 74°C, 휴지 30분, 300–400 g/인, 해동, Good Housekeeping 30–35분/kg 대안 언급, 계산기.
+  `blog/how-long-to-cook-leg-of-lamb.html` — Clemson Extension(USDA 기반) 표: 뼈 5–7 lb 20–25/25–30/30–35, 7–9 lb 15–20/20–25/25–30, 무뼈 25–30/30–35/35–40, 어깨·정강이 반쪽 30–35/40–45/45–50 (145/160/170°F),
+    무게별 표, kg 환산, 꺼낼 온도(분홍 135°F=양갈비 페이지와 일치), 계산기.
+  ※ foodsafety.gov 차트의 "뼈 7–9 lb 10–15 min/lb"는 5–7 lb보다 총시간이 짧아지는 비정상 값이라 쓰지 않고 Clemson 표 사용.
+- **보강** `blog/how-long-to-cook-ham.html`: 개먼 계산기(끓이기/굽기 180°C/끓인 뒤 글레이즈/슬로우쿠커 → 총시간·시작 시각·70–75°C). 본문 "절반 끓이고 오븐" → "끓이기 전체 시간 후 220°C 20–30분 글레이즈"로 명확화, 슬로우쿠커 마무리 15–20 → 20–30분(글레이즈 섹션과 통일). 스파이럴·크라운·양다리 링크.
+- 연결: nav·sitemap(**160**)·llms, 고기 가이드, cooking-time-calculator, turkey-breast·a-turkey(→크라운), prime-rib·lamb-chops·lamb-vs-pork(→양다리), og 이미지 3장. qa-edge 4페이지 0건, 360/1280 넘침 없음.
+- 카운트: tools 37 / **blogs 99** / guides 16 / sitemap 160.
 
 ### 2026-12-04 (59차): 계산기 경계값 전수 점검 — 같은 유형 버그 13건 추가 수정
 

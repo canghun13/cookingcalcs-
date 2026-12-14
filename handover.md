@@ -1,4 +1,4 @@
-# CookingCalcs 현황 및 인수인계 (2026-12-07 기준)
+# CookingCalcs 현황 및 인수인계 (2026-12-14 기준)
 
 이 문서는 2026-07-24 버전 인수인계 문서를 기반으로, 이후 진행된 모든 작업 내역을 반영해 갱신한 버전입니다. 새 세션에서는 이 문서만 보고 바로 작업 이어가면 됩니다.
 
@@ -246,6 +246,24 @@ echo "nav.js GUIDES: $(sed -n '/const GUIDES/,/^];/p' assets/js/nav.js | grep -c
   잡히면 **"툴은 있는데 질문형 페이지가 없는 쿼리"를 찾아 채우는 패턴**이 검증된다.
   현재 후보: `tablespoon-to-teaspoon-guide` 182노출 클릭0 7.02위,
   `how-many-grams-in-a-cup-of-oats` 207노출 클릭0 5.18위.
+
+### 2026-12-14 (61차): 주간 — 크리스마스 신규 3 (소안심·로스트 포테이토·오리/거위)
+
+> 데이터: GSC Performance/Coverage 12-14, Bing 12-14(누적), GA4 보고서 개요.
+> Coverage: 발견됨-미색인 **55 그대로**(목록 동일), 크롤링됨-미색인 1 그대로. 구글 3개월 클릭 5, 최근 7일 노출 166(전주 223).
+> Bing **123,952/1,255**(전주 124,288/1,248 → 노출 −336, 클릭 +7, 사실상 보합).
+>   증가: can-size +9, baking-substitutions +6, portion-scoop +5(노출 +226), turkey-breast +5, catering +5, meatballs +5.
+>   감소: substitute-egg-sizes −12, egg-converter −6, liquid −6.
+>   60차 신규 즉시 반응: ham 259노출/7클릭, pork-loin 198/3, prime-rib 143/9, turkey-crown 116/1, leg-of-lamb 15/3. **시즌 로스트 클러스터가 Bing에서 바로 먹힌다 → 이번 주도 같은 결로 확장.**
+> 새 키워드: turkey crown per kg/4 kg/2.5 kg·wet brine, leg of lamb 0.5/2.1 kg, "roast 15kg of potatoes… one oven", "16 oz canned pumpkin in ml", prime rib 225°F→115°F, 계란 환산 다수, GSC "gammon cooking calculator" 28노출.
+- **신규 3** (중복 확인: 소안심·오리·거위·로스트 포테이토(파boil) 페이지 없음. roast-vegetables는 감자를 425°F 30–40분으로만 다룸):
+  `blog/how-long-to-cook-beef-tenderloin.html` — 미국 크리스마스. 425°F **총시간**(무게당 아님): 손질 1–2 lb 30–40/35–45분, 2–3 lb 35–45/45–50분(Beef. It's What's For Dinner 차트), 통 4–6 lb 45–60분(USDA). 꺼낼 온도 120–125/130–135°F(prime-rib과 동일 기준), 손질 lb당 3–4인분, 계산기(무게·익힘·식사시각 → 시간·꺼낼 온도·넣을 시각·인원).
+  `blog/how-long-to-roast-potatoes.html` — 영국 크리스마스. 파boil 5–15분(Which?), 200–220°C 40–60분(Waitrose 40–45, Mary Berry 약 1시간), 1인 250 g(Mary Berry 1.4 kg/8인≈175 g), 큰 팬당 1.4 kg, 전날 반굽기 후 당일 약 30분 재굽기, 냉동 가능(Which?). 플래너(인원·양·식사시각 → kg·팬 수·지방·물 올릴 시각·오븐 넣을 시각).
+  `blog/how-long-to-cook-a-duck-or-goose.html` — foodsafety.gov 차트: 오리 통 4–6 lb 350°F 30–35분/lb(속 채우기 금지), 다리 325°F 1¼–1½시간, 어린 거위 8–12 lb 325°F 2½–3시간(+속 15–30분), 조각 2시간, 165°F. FSIS: 1인 생중량 1–1½ lb, 껍질 포크로 찌르기. 계산기(오리/거위/속 채운 거위 × 무게).
+- 연결: nav·sitemap(**163**)·llms, prime-rib·steak(→소안심), 고기 가이드·cooking-time-calculator(→소안심·오리), turkey-crown(→감자·오리), a-turkey(→오리), roast-vegetables·how-to-time-a-meal(→감자), og 3장. validate 기존 3건 외 0, qa-edge 58페이지 0건, 360/1280 가로넘침 없음.
+- 미채택(기록): "16 oz canned pumpkin in ml" — 단일 즉답형이라 액체 변환 툴로 충분, 신규 가치 낮음. 계란 환산 쿼리 — egg 페이지군이 이미 커버. prime rib 225°F→115°F — prime-rib 225°F 표가 커버. turkey crown kg별 — crown 페이지 표·계산기가 커버.
+- 다음 후보(시즌): 요크셔 푸딩/파스닙/돼지 크래클링 등 영국 크리스마스 사이드, 미국 크리스마스 rack of lamb·crown roast of pork. 1월엔 시즌 로스트 → 예산·대량조리 쪽으로 전환.
+- 카운트: tools 37 / **blogs 102** / guides 16 / sitemap **163** (+스텁 21).
 
 ### 2026-12-07 (60차): 주간 — 크리스마스 로스트 신규 3 + 개먼 계산기
 

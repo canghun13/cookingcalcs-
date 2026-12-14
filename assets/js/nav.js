@@ -208,6 +208,9 @@ const BLOGS = [
   { name: "How Long to Heat a Spiral Ham", url: "/blog/how-long-to-heat-a-spiral-ham.html", desc: "About 10 minutes per pound at 325°F, covered, to 140°F. USDA times for every kind of ham, glazing, servings and a calculator.", date: "2026-12-07" },
   { name: "How Long to Cook a Turkey Crown", url: "/blog/how-long-to-cook-a-turkey-crown.html", desc: "20 min per kg plus 70 or 90 minutes at 190°C (170°C fan, gas 5). Times for 1.5–5 kg, resting, servings and a Christmas calculator.", date: "2026-12-07" },
   { name: "How Long to Cook Leg of Lamb", url: "/blog/how-long-to-cook-leg-of-lamb.html", desc: "20–25 min per lb at 325°F to 145°F for a 5–7 lb bone-in leg. Times by weight and per kg, boneless vs bone-in, and a calculator.", date: "2026-12-07" },
+  { name: "How Long to Cook Beef Tenderloin", url: "/blog/how-long-to-cook-beef-tenderloin.html", desc: "A whole 4–6 lb tenderloin roasts in 45–60 minutes total at 425°F; 2–3 lb in 35–45. Pull temps, servings per pound and a calculator.", date: "2026-12-14" },
+  { name: "How Long to Roast Potatoes", url: "/blog/how-long-to-roast-potatoes.html", desc: "Parboil 5–15 minutes, roast 40–60 minutes at 200–220°C. Potatoes per person, tins needed, make-ahead and a Christmas planner.", date: "2026-12-14" },
+  { name: "How Long to Cook a Duck or Goose", url: "/blog/how-long-to-cook-a-duck-or-goose.html", desc: "Duck 30–35 min per lb at 350°F; young goose 8–12 lb 2½–3 hours at 325°F; done at 165°F. Servings per person and a calculator.", date: "2026-12-14" },
 ];
 
 // ── 가이드 목록 (Tools/Blog와 별개 — 여러 툴/블로그를 묶는 종합 허브 페이지) ──
